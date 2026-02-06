@@ -1,0 +1,217 @@
+# Roadmap: Mobile Team Operating Playbook
+
+## Overview
+
+Transform the React Native mobile team from chaotic long-lived RC branches to trunk-based development with feature flags, robust CI, risk-based QE, and OTA updates. The journey follows the dependency chain identified in research: Feature Flags enable safe trunk-based merging, CI enforces quality gates, trunk-based development eliminates branch chaos, risk-based QE unblocks the testing bottleneck, and OTA provides speed for JS-only changes. Architecture decoupling and documentation run in parallel once the core pipeline is stable.
+
+## Phases
+
+**Phase Numbering:**
+- Integer phases (1, 2, 3): Planned milestone work
+- Decimal phases (2.1, 2.2): Urgent insertions (marked with INSERTED)
+
+Decimal phases appear between their surrounding integers in numeric order.
+
+- [ ] **Phase 1: Feature Flags** - Abstraction layer enabling safe incomplete work merges
+- [ ] **Phase 2: CI Pipeline** - Automated quality gates on every PR
+- [ ] **Phase 3: Developer Workflow** - PR review, pairing, and quality culture
+- [ ] **Phase 4: Trunk-Based Development** - Single source of truth branching strategy
+- [ ] **Phase 5: Risk-Based QE** - Smart testing that unblocks the QE bottleneck
+- [ ] **Phase 6: Test Automation** - Automated test coverage across all levels
+- [ ] **Phase 7: OTA Integration** - JS-only changes ship in hours, not weeks
+- [ ] **Phase 8: Architecture** - Reduce coupling to reduce blast radius
+- [ ] **Phase 9: Documentation** - Runbooks and guides for sustainable operations
+
+## Phase Details
+
+### Phase 1: Feature Flags
+**Goal**: Developers can safely merge incomplete features to main without shipping them to users
+**Depends on**: Nothing (first phase - foundation for everything)
+**Requirements**: FLAG-01, FLAG-02, FLAG-03, FLAG-04, FLAG-05, FLAG-06
+**Success Criteria** (what must be TRUE):
+  1. Developers can wrap any feature in a flag and merge to main while flag is off
+  2. Flag naming follows documented conventions and is enforced in code review
+  3. Every flag has an owner, creation date, and expiration date
+  4. Both flag-on and flag-off paths are tested before merge
+  5. Multi-file changes spanning many files can be safely flagged
+**Plans**: TBD
+
+Plans:
+- [ ] 01-01: Feature flag abstraction layer
+- [ ] 01-02: Flag conventions and lifecycle management
+- [ ] 01-03: Flag testing requirements
+
+### Phase 2: CI Pipeline
+**Goal**: Every PR receives automated quality feedback before human review
+**Depends on**: Phase 1 (flags must exist for safe trunk-based adoption later)
+**Requirements**: CI-01, CI-02, CI-03, CI-04, CI-05, CI-06
+**Success Criteria** (what must be TRUE):
+  1. Every PR runs lint, type check, unit tests, and build automatically
+  2. Developers cannot push without local quality checks (pre-commit hooks)
+  3. PR automation warns on large PRs, missing tests, and missing changelog
+  4. QE can access preview builds generated from any PR
+  5. Merge is blocked on CI failures without explicit approval override
+**Plans**: TBD
+
+Plans:
+- [ ] 02-01: Core CI pipeline (lint, types, tests, build)
+- [ ] 02-02: Pre-commit hooks and local quality gates
+- [ ] 02-03: PR automation and preview builds
+- [ ] 02-04: Release health monitoring integration
+
+### Phase 3: Developer Workflow
+**Goal**: Quality is built in at the source through review standards and pairing practices
+**Depends on**: Phase 2 (CI provides automated feedback for PR review)
+**Requirements**: DEV-01, DEV-02, DEV-03, DEV-04, DEV-05, DEV-06
+**Success Criteria** (what must be TRUE):
+  1. Every PR receives first review within 4 hours of submission
+  2. PRs are focused and small (under 400 lines, one concern per PR)
+  3. Developers pair on complex features and for knowledge transfer
+  4. Commit messages follow conventional format for auto-changelog
+  5. Every ticket has a clear Definition of Done checklist
+**Plans**: TBD
+
+Plans:
+- [ ] 03-01: PR review process and standards
+- [ ] 03-02: Small PR culture and conventional commits
+- [ ] 03-03: Pairing practices and shift-left culture
+
+### Phase 4: Trunk-Based Development
+**Goal**: Main branch is always releasable with short-lived release branches
+**Depends on**: Phase 1 (feature flags), Phase 2 (CI gates), Phase 3 (review process)
+**Requirements**: REL-01, REL-02, REL-03, REL-04, REL-06, REL-07
+**Success Criteria** (what must be TRUE):
+  1. All development happens on main or short-lived feature branches (max 2 days)
+  2. Release branches are cut from main only and live max 2-3 days
+  3. Release train leaves on schedule (biweekly) regardless of scope
+  4. Release captain rotation is established with clear ownership
+  5. Definition of releasable is documented (crash-free rate, known bugs, test pass rate)
+**Plans**: TBD
+
+Plans:
+- [ ] 04-01: Trunk-based branching strategy
+- [ ] 04-02: Release branch protocol and conventions
+- [ ] 04-03: Release train and captain rotation
+- [ ] 04-04: Releasable criteria definition
+
+### Phase 5: Risk-Based QE
+**Goal**: QE tests what changed and its blast radius, not full regression restart
+**Depends on**: Phase 4 (trunk-based provides continuous builds for QE)
+**Requirements**: QE-01, QE-02, QE-03, QE-04, QE-05, QE-06, QE-07
+**Success Criteria** (what must be TRUE):
+  1. QE uses risk-based methodology to scope testing (change + blast radius)
+  2. Smoke tests run on every build covering critical paths
+  3. Test levels are defined (unit/integration/E2E/exploratory) with clear ownership
+  4. Bugs are triaged with severity, blast radius, and release impact
+  5. Developers write tests as part of feature development (shift-left)
+**Plans**: TBD
+
+Plans:
+- [ ] 05-01: Risk-based testing methodology
+- [ ] 05-02: Smoke test suite and test levels
+- [ ] 05-03: Bug triage framework
+- [ ] 05-04: Shift-left and CI test coverage enforcement
+- [ ] 05-05: QE workflow integration with trunk-based flow
+
+### Phase 6: Test Automation
+**Goal**: Automated tests cover critical paths so QE focuses on exploratory testing
+**Depends on**: Phase 5 (risk-based methodology defines what to automate)
+**Requirements**: TEST-01, TEST-02, TEST-03, TEST-04, TEST-05, TEST-06, TEST-07
+**Success Criteria** (what must be TRUE):
+  1. E2E tests cover top 10-20 critical user journeys
+  2. E2E framework is evaluated and documented (Maestro vs Detox)
+  3. Unit test coverage targets are defined and enforced
+  4. Visual regression testing catches UI component changes
+  5. Device matrix testing covers representative iOS and Android devices
+**Plans**: TBD
+
+Plans:
+- [ ] 06-01: E2E framework evaluation and setup
+- [ ] 06-02: Critical user journey E2E tests
+- [ ] 06-03: Unit test improvement and coverage targets
+- [ ] 06-04: Visual regression and system integration tests
+- [ ] 06-05: Device matrix and test stability monitoring
+
+### Phase 7: OTA Integration
+**Goal**: JS-only changes ship in hours via OTA; native changes follow store release path
+**Depends on**: Phase 4 (stable trunk-based), Phase 5 (risk-based QE), Phase 6 (test automation)
+**Requirements**: OTA-01, OTA-02, OTA-03, OTA-04, OTA-05, OTA-06, OTA-07, OTA-08, REL-05
+**Research Flag**: HIGH - Stallion production readiness needs validation before implementation
+**Success Criteria** (what must be TRUE):
+  1. JS-only changes deploy via Stallion OTA without store release
+  2. CI automatically classifies PRs as native-touching or JS-only
+  3. Staged rollouts (1% -> 10% -> 50% -> 100%) with monitoring gates
+  4. OTA rollback procedure is tested and documented
+  5. Hotfix fast path works: JS via OTA, native via expedited store
+**Plans**: TBD
+
+Plans:
+- [ ] 07-01: Stallion research and alternatives evaluation
+- [ ] 07-02: Stallion integration and bundle management
+- [ ] 07-03: Native vs JS change detection in CI
+- [ ] 07-04: Staged rollouts and monitoring
+- [ ] 07-05: OTA rollback procedure
+- [ ] 07-06: Hotfix fast path and compatibility matrix
+- [ ] 07-07: Release automation (Fastlane)
+
+### Phase 8: Architecture
+**Goal**: Reduced coupling means changes have smaller blast radius
+**Depends on**: Phase 5 (QE identifies coupling hotspots during risk assessment)
+**Requirements**: ARCH-01, ARCH-02, ARCH-03, ARCH-04, ARCH-05
+**Success Criteria** (what must be TRUE):
+  1. Separation of concerns principles are documented and followed
+  2. Coupling hotspots are identified and documented
+  3. Module boundaries between features/domains are defined
+  4. ADR process is established for architecture decisions
+  5. Refactoring roadmap prioritizes high-coupling areas
+**Plans**: TBD
+
+Plans:
+- [ ] 08-01: Separation of concerns principles
+- [ ] 08-02: Coupling hotspot identification
+- [ ] 08-03: Module boundaries and ADR process
+- [ ] 08-04: Refactoring roadmap
+
+### Phase 9: Documentation
+**Goal**: Process knowledge is captured in runbooks for sustainable operations
+**Depends on**: Phases 1-7 (documents the processes established)
+**Requirements**: DOC-01, DOC-02, DOC-03, DOC-04, DOC-05
+**Success Criteria** (what must be TRUE):
+  1. Release runbook exists (how to release, hotfix, rollback step by step)
+  2. New developer builds and runs app in under 1 hour
+  3. QE test strategy document covers levels, risk matrix, coverage goals
+  4. Standup format is redesigned for trunk-based flow
+  5. Definition of Done is documented and referenced in ticket process
+**Plans**: TBD
+
+Plans:
+- [ ] 09-01: Release runbook
+- [ ] 09-02: Developer onboarding guide
+- [ ] 09-03: QE test strategy and standup redesign
+- [ ] 09-04: Definition of Done documentation
+
+## Progress
+
+**Execution Order:**
+Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9
+
+Note: Phases 8 (Architecture) and 9 (Documentation) can run in parallel with later phases once their dependencies are met.
+
+| Phase | Plans Complete | Status | Completed |
+|-------|----------------|--------|-----------|
+| 1. Feature Flags | 0/3 | Not started | - |
+| 2. CI Pipeline | 0/4 | Not started | - |
+| 3. Developer Workflow | 0/3 | Not started | - |
+| 4. Trunk-Based Development | 0/4 | Not started | - |
+| 5. Risk-Based QE | 0/5 | Not started | - |
+| 6. Test Automation | 0/5 | Not started | - |
+| 7. OTA Integration | 0/7 | Not started | - |
+| 8. Architecture | 0/4 | Not started | - |
+| 9. Documentation | 0/4 | Not started | - |
+
+**Total Plans:** 39
+**Coverage:** 57/57 requirements mapped
+
+---
+*Roadmap created: 2026-02-06*
+*Depth: Comprehensive (9 phases, 39 plans)*

@@ -134,73 +134,73 @@ Explicitly excluded from this playbook. Documented to prevent scope creep.
 
 ## Traceability
 
-Which phases cover which requirements. Populated during roadmap creation.
+Which phases cover which requirements.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| REL-01 | TBD | Pending |
-| REL-02 | TBD | Pending |
-| REL-03 | TBD | Pending |
-| REL-04 | TBD | Pending |
-| REL-05 | TBD | Pending |
-| REL-06 | TBD | Pending |
-| REL-07 | TBD | Pending |
-| OTA-01 | TBD | Pending |
-| OTA-02 | TBD | Pending |
-| OTA-03 | TBD | Pending |
-| OTA-04 | TBD | Pending |
-| OTA-05 | TBD | Pending |
-| OTA-06 | TBD | Pending |
-| OTA-07 | TBD | Pending |
-| OTA-08 | TBD | Pending |
-| QE-01 | TBD | Pending |
-| QE-02 | TBD | Pending |
-| QE-03 | TBD | Pending |
-| QE-04 | TBD | Pending |
-| QE-05 | TBD | Pending |
-| QE-06 | TBD | Pending |
-| QE-07 | TBD | Pending |
-| TEST-01 | TBD | Pending |
-| TEST-02 | TBD | Pending |
-| TEST-03 | TBD | Pending |
-| TEST-04 | TBD | Pending |
-| TEST-05 | TBD | Pending |
-| TEST-06 | TBD | Pending |
-| TEST-07 | TBD | Pending |
-| DEV-01 | TBD | Pending |
-| DEV-02 | TBD | Pending |
-| DEV-03 | TBD | Pending |
-| DEV-04 | TBD | Pending |
-| DEV-05 | TBD | Pending |
-| DEV-06 | TBD | Pending |
-| CI-01 | TBD | Pending |
-| CI-02 | TBD | Pending |
-| CI-03 | TBD | Pending |
-| CI-04 | TBD | Pending |
-| CI-05 | TBD | Pending |
-| CI-06 | TBD | Pending |
-| FLAG-01 | TBD | Pending |
-| FLAG-02 | TBD | Pending |
-| FLAG-03 | TBD | Pending |
-| FLAG-04 | TBD | Pending |
-| FLAG-05 | TBD | Pending |
-| FLAG-06 | TBD | Pending |
-| ARCH-01 | TBD | Pending |
-| ARCH-02 | TBD | Pending |
-| ARCH-03 | TBD | Pending |
-| ARCH-04 | TBD | Pending |
-| ARCH-05 | TBD | Pending |
-| DOC-01 | TBD | Pending |
-| DOC-02 | TBD | Pending |
-| DOC-03 | TBD | Pending |
-| DOC-04 | TBD | Pending |
-| DOC-05 | TBD | Pending |
+| FLAG-01 | Phase 1 | Pending |
+| FLAG-02 | Phase 1 | Pending |
+| FLAG-03 | Phase 1 | Pending |
+| FLAG-04 | Phase 1 | Pending |
+| FLAG-05 | Phase 1 | Pending |
+| FLAG-06 | Phase 1 | Pending |
+| CI-01 | Phase 2 | Pending |
+| CI-02 | Phase 2 | Pending |
+| CI-03 | Phase 2 | Pending |
+| CI-04 | Phase 2 | Pending |
+| CI-05 | Phase 2 | Pending |
+| CI-06 | Phase 2 | Pending |
+| DEV-01 | Phase 3 | Pending |
+| DEV-02 | Phase 3 | Pending |
+| DEV-03 | Phase 3 | Pending |
+| DEV-04 | Phase 3 | Pending |
+| DEV-05 | Phase 3 | Pending |
+| DEV-06 | Phase 3 | Pending |
+| REL-01 | Phase 4 | Pending |
+| REL-02 | Phase 4 | Pending |
+| REL-03 | Phase 4 | Pending |
+| REL-04 | Phase 4 | Pending |
+| REL-06 | Phase 4 | Pending |
+| REL-07 | Phase 4 | Pending |
+| QE-01 | Phase 5 | Pending |
+| QE-02 | Phase 5 | Pending |
+| QE-03 | Phase 5 | Pending |
+| QE-04 | Phase 5 | Pending |
+| QE-05 | Phase 5 | Pending |
+| QE-06 | Phase 5 | Pending |
+| QE-07 | Phase 5 | Pending |
+| TEST-01 | Phase 6 | Pending |
+| TEST-02 | Phase 6 | Pending |
+| TEST-03 | Phase 6 | Pending |
+| TEST-04 | Phase 6 | Pending |
+| TEST-05 | Phase 6 | Pending |
+| TEST-06 | Phase 6 | Pending |
+| TEST-07 | Phase 6 | Pending |
+| OTA-01 | Phase 7 | Pending |
+| OTA-02 | Phase 7 | Pending |
+| OTA-03 | Phase 7 | Pending |
+| OTA-04 | Phase 7 | Pending |
+| OTA-05 | Phase 7 | Pending |
+| OTA-06 | Phase 7 | Pending |
+| OTA-07 | Phase 7 | Pending |
+| OTA-08 | Phase 7 | Pending |
+| REL-05 | Phase 7 | Pending |
+| ARCH-01 | Phase 8 | Pending |
+| ARCH-02 | Phase 8 | Pending |
+| ARCH-03 | Phase 8 | Pending |
+| ARCH-04 | Phase 8 | Pending |
+| ARCH-05 | Phase 8 | Pending |
+| DOC-01 | Phase 9 | Pending |
+| DOC-02 | Phase 9 | Pending |
+| DOC-03 | Phase 9 | Pending |
+| DOC-04 | Phase 9 | Pending |
+| DOC-05 | Phase 9 | Pending |
 
 **Coverage:**
-- v1 requirements: 51 total
-- Mapped to phases: 0 (pending roadmap)
-- Unmapped: 51
+- v1 requirements: 57 total
+- Mapped to phases: 57
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-02-05*
-*Last updated: 2026-02-05 after initial definition*
+*Last updated: 2026-02-06 after roadmap creation*
