@@ -34,12 +34,12 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Every flag has an owner, creation date, and expiration date
   4. Both flag-on and flag-off paths are tested before merge
   5. Multi-file changes spanning many files can be safely flagged
-**Plans**: TBD
+**Plans**: 3 plans in 2 waves
 
 Plans:
-- [ ] 01-01: Feature flag abstraction layer
-- [ ] 01-02: Flag conventions and lifecycle management
-- [ ] 01-03: Flag testing requirements
+- [ ] 01-01-PLAN.md — Abstraction layer and build-time vs runtime decision framework
+- [ ] 01-02-PLAN.md — Naming conventions and lifecycle management
+- [ ] 01-03-PLAN.md — Testing requirements and multi-file strategy (Branch by Abstraction)
 
 ### Phase 2: CI Pipeline
 **Goal**: Every PR receives automated quality feedback before human review
@@ -199,7 +199,7 @@ Note: Phases 8 (Architecture) and 9 (Documentation) can run in parallel with lat
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Feature Flags | 0/3 | Not started | - |
+| 1. Feature Flags | 0/3 | Planned | - |
 | 2. CI Pipeline | 0/4 | Not started | - |
 | 3. Developer Workflow | 0/3 | Not started | - |
 | 4. Trunk-Based Development | 0/4 | Not started | - |
@@ -214,4 +214,5 @@ Note: Phases 8 (Architecture) and 9 (Documentation) can run in parallel with lat
 
 ---
 *Roadmap created: 2026-02-06*
+*Phase 1 planned: 2026-02-07*
 *Depth: Comprehensive (9 phases, 39 plans)*
