@@ -69,12 +69,12 @@ Plans:
   3. Developers pair on complex features and for knowledge transfer
   4. Commit messages follow conventional format for auto-changelog
   5. Every ticket has a clear Definition of Done checklist
-**Plans**: TBD
+**Plans**: 3 plans in 1 wave
 
 Plans:
-- [ ] 03-01: PR review process and standards
-- [ ] 03-02: Small PR culture and conventional commits
-- [ ] 03-03: Pairing practices and shift-left culture
+- [ ] 03-01-PLAN.md — GitHub PR infrastructure and review process with SLA
+- [ ] 03-02-PLAN.md — Small PR guidelines and conventional commits enforcement
+- [ ] 03-03-PLAN.md — Pairing practices, Definition of Done, and shift-left culture
 
 ### Phase 4: Trunk-Based Development
 **Goal**: Main branch is always releasable with short-lived release branches
@@ -216,4 +216,5 @@ Note: Phases 8 (Architecture) and 9 (Documentation) can run in parallel with lat
 *Roadmap created: 2026-02-06*
 *Phase 1 complete: 2026-02-07*
 *Phase 2 complete: 2026-02-07*
+*Phase 3 planned: 2026-02-07*
 *Depth: Comprehensive (9 phases, 39 plans)*
