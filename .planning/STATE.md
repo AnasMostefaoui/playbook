@@ -54,6 +54,9 @@ Recent decisions affecting current work:
 - [01-03]: Test structure uses describe blocks for each flag state (ON/OFF)
 - [01-03]: Branch by Abstraction pattern for 3+ files with same flag
 - [01-03]: Factory contains SINGLE flag check, consumers are flag-agnostic
+- [02-03]: Label-triggered preview builds (needs-preview) to control build costs
+- [02-03]: Strict mode for branch protection - no bypass even for admins
+- [02-03]: Required status checks: lint, typecheck, test, danger
 - [02-04]: Sentry recommended over Crashlytics for RN source map support
 - [02-04]: 20% trace sample rate for production performance monitoring
 - [02-04]: Release format: {app}@{version}+{build} for source map matching
