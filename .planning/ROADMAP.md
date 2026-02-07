@@ -12,7 +12,7 @@ Transform the React Native mobile team from chaotic long-lived RC branches to tr
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Feature Flags** - Abstraction layer enabling safe incomplete work merges
+- [x] **Phase 1: Feature Flags** - Abstraction layer enabling safe incomplete work merges
 - [ ] **Phase 2: CI Pipeline** - Automated quality gates on every PR
 - [ ] **Phase 3: Developer Workflow** - PR review, pairing, and quality culture
 - [ ] **Phase 4: Trunk-Based Development** - Single source of truth branching strategy
@@ -51,13 +51,13 @@ Plans:
   3. PR automation warns on large PRs, missing tests, and missing changelog
   4. QE can access preview builds generated from any PR
   5. Merge is blocked on CI failures without explicit approval override
-**Plans**: TBD
+**Plans**: 4 plans in 1 wave
 
 Plans:
-- [ ] 02-01: Core CI pipeline (lint, types, tests, build)
-- [ ] 02-02: Pre-commit hooks and local quality gates
-- [ ] 02-03: PR automation and preview builds
-- [ ] 02-04: Release health monitoring integration
+- [ ] 02-01-PLAN.md — Core CI pipeline (GitHub Actions, quality checks)
+- [ ] 02-02-PLAN.md — Pre-commit hooks and local quality gates (Husky, lint-staged)
+- [ ] 02-03-PLAN.md — PR automation and preview builds (Danger.js, EAS/Fastlane)
+- [ ] 02-04-PLAN.md — Release health monitoring (Sentry integration)
 
 ### Phase 3: Developer Workflow
 **Goal**: Quality is built in at the source through review standards and pairing practices
@@ -199,7 +199,7 @@ Note: Phases 8 (Architecture) and 9 (Documentation) can run in parallel with lat
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Feature Flags | 0/3 | Planned | - |
+| 1. Feature Flags | 3/3 | Complete | 2026-02-07 |
 | 2. CI Pipeline | 0/4 | Not started | - |
 | 3. Developer Workflow | 0/3 | Not started | - |
 | 4. Trunk-Based Development | 0/4 | Not started | - |
@@ -214,5 +214,5 @@ Note: Phases 8 (Architecture) and 9 (Documentation) can run in parallel with lat
 
 ---
 *Roadmap created: 2026-02-06*
-*Phase 1 planned: 2026-02-07*
+*Phase 1 complete: 2026-02-07*
 *Depth: Comprehensive (9 phases, 39 plans)*
