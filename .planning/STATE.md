@@ -10,18 +10,18 @@ See: .planning/PROJECT.md (updated 2026-02-05)
 ## Current Position
 
 Phase: 4 of 9 (Trunk-Based Development) - IN PROGRESS
-Plan: 3 of 4 in current phase (04-03 pending)
+Plan: 4 of 4 in current phase (04-04 pending)
 Status: In progress
-Last activity: 2026-02-08 — Completed 04-02-PLAN.md (Release Branch Protocol)
+Last activity: 2026-02-08 — Completed 04-03-PLAN.md (Release Train Schedule)
 
-Progress: [█████████░] 87% (13/15 plans)
+Progress: [█████████░] 93% (14/15 plans)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 13
-- Average duration: 3.5min
-- Total execution time: 50min
+- Total plans completed: 14
+- Average duration: 4.3min
+- Total execution time: 60min
 
 **By Phase:**
 
@@ -30,10 +30,10 @@ Progress: [█████████░] 87% (13/15 plans)
 | 01-feature-flags | 3 | 10min | 3.3min |
 | 02-ci-pipeline | 4 | 11min | 2.75min |
 | 03-developer-workflow | 3 | 16min | 5.3min |
-| 04-trunk-based-development | 3/4 | 13min | 4.3min |
+| 04-trunk-based-development | 4/4 | 23min | 5.75min |
 
 **Recent Trend:**
-- Last 5 plans: 03-03 (3min), 03-02 (11min), 04-01 (5min), 04-04 (4min), 04-02 (4min)
+- Last 5 plans: 03-02 (11min), 04-01 (5min), 04-04 (4min), 04-02 (4min), 04-03 (10min)
 - Trend: Consistent
 
 *Updated after each plan completion*
@@ -80,6 +80,9 @@ Recent decisions affecting current work:
 - [04-04]: 24-hour max delay before re-cut decision
 - [04-02]: Cherry-pick validation requires commit exists on main before cherry-pick
 - [04-02]: Branch age warning (not blocking) for branches exceeding 3 days
+- [04-03]: Biweekly cadence with Monday cut, Wednesday submission
+- [04-03]: Shadow period required for new captains before solo
+- [04-03]: 4-8 hours captain time allocation per release
 
 ### Research Flags
 
@@ -98,8 +101,8 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-08
-Stopped at: Completed 04-02-PLAN.md (Release Branch Protocol)
+Stopped at: Completed 04-03-PLAN.md (Release Train Schedule)
 Resume file: None
 
 ---
-*Next step: Execute 04-03-PLAN.md (Release Train Schedule) to complete Phase 4*
+*Next step: Execute 04-04-PLAN.md (Releasable Criteria) to complete Phase 4*
