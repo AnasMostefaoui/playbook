@@ -1,0 +1,24 @@
+# CODEOWNERS
+# https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+#
+# These owners will be automatically requested for review when a PR modifies files matching the pattern.
+# Update placeholder handles (@username) with real GitHub usernames or team names.
+
+# Default owners for everything
+* @al-jazeera/mobile-team
+
+# Video features
+/src/features/video/ @al-jazeera/mobile-team
+/src/components/VideoPlayer/ @al-jazeera/mobile-team
+
+# Feature flags (from Phase 1)
+/src/core/FeatureFlagService/ @al-jazeera/mobile-team
+
+# iOS native code
+/ios/ @al-jazeera/mobile-team
+
+# Android native code
+/android/ @al-jazeera/mobile-team
+
+# CI/CD configuration
+/.github/ @al-jazeera/mobile-team
