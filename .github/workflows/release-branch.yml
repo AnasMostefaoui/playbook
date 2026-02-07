@@ -1,0 +1,122 @@
+# Release Branch CI
+# Validates release branch commits and runs quality gates.
+#
+# Triggers: Push and PR to release/** branches
+# Purpose: Enforce cherry-pick discipline and 3-day branch age limit
+#
+# See: playbook/trunk-based-development/release-branch-protocol.md
+
+name: Release Branch CI
+
+on:
+  push:
+    branches:
+      - 'release/**'
+  pull_request:
+    branches:
+      - 'release/**'
+
+jobs:
+  validate:
+    name: Validate Release Branch
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # Full history for branch analysis
+
+      - name: Check cherry-pick origin
+        run: |
+          echo "Checking commits on release branch for cherry-pick markers..."
+
+          # Get commits unique to this release branch (not on main)
+          RELEASE_COMMITS=$(git log --oneline origin/main..HEAD --format=%H 2>/dev/null || echo "")
+
+          if [ -z "$RELEASE_COMMITS" ]; then
+            echo "No commits ahead of main. This is expected for a freshly cut release branch."
+            exit 0
+          fi
+
+          WARNINGS=0
+          for COMMIT in $RELEASE_COMMITS; do
+            COMMIT_MSG=$(git log -1 --format=%B "$COMMIT")
+            SHORT_SHA=$(git rev-parse --short "$COMMIT")
+
+            # Check if commit message contains cherry-pick reference
+            if echo "$COMMIT_MSG" | grep -q "cherry picked from commit"; then
+              echo "[OK] $SHORT_SHA - Cherry-pick origin verified"
+            else
+              echo "::warning::Commit $SHORT_SHA may not be a cherry-pick from main"
+              echo "    Message: $(echo "$COMMIT_MSG" | head -1)"
+              echo "    Expected: Commits should contain 'cherry picked from commit' marker"
+              WARNINGS=$((WARNINGS + 1))
+            fi
+          done
+
+          if [ "$WARNINGS" -gt 0 ]; then
+            echo ""
+            echo "::warning::$WARNINGS commit(s) do not appear to be cherry-picks from main."
+            echo "Release branch should only contain cherry-picked commits from main."
+            echo "See: playbook/trunk-based-development/release-branch-protocol.md"
+          fi
+
+      - name: Verify branch age
+        run: |
+          echo "Checking release branch age..."
+
+          # Get the first commit unique to this branch (when it was cut)
+          FIRST_COMMIT_DATE=$(git log --format=%ct origin/main..HEAD | tail -1 2>/dev/null || echo "")
+
+          if [ -z "$FIRST_COMMIT_DATE" ]; then
+            echo "Release branch just cut from main. Age: 0 days."
+            exit 0
+          fi
+
+          CURRENT_TIME=$(date +%s)
+          BRANCH_AGE_SECONDS=$((CURRENT_TIME - FIRST_COMMIT_DATE))
+          BRANCH_AGE_DAYS=$((BRANCH_AGE_SECONDS / 86400))
+
+          echo "Release branch age: $BRANCH_AGE_DAYS days"
+
+          if [ "$BRANCH_AGE_DAYS" -gt 3 ]; then
+            echo "::warning::Release branch is $BRANCH_AGE_DAYS days old. Maximum age is 3 days."
+            echo ""
+            echo "Consider:"
+            echo "  - Submitting the release immediately"
+            echo "  - Re-cutting from current main if significantly behind"
+            echo ""
+            echo "See: playbook/trunk-based-development/release-branch-protocol.md#lifecycle-limits"
+          elif [ "$BRANCH_AGE_DAYS" -eq 3 ]; then
+            echo "::notice::Release branch is at the 3-day limit. Submission should happen today."
+          else
+            echo "Branch age OK: $BRANCH_AGE_DAYS days (max: 3 days)"
+          fi
+
+  build-and-test:
+    name: Build and Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Unit tests
+        run: npm test -- --coverage
+
+      - name: Build
+        run: npm run build
