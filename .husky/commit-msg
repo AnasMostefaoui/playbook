@@ -1,0 +1,6 @@
+#!/bin/sh
+# Husky commit-msg hook
+# Validates commit messages against conventional commits format
+# Documentation: https://typicode.github.io/husky/
+
+npx --no -- commitlint --edit "$1"
