@@ -86,13 +86,13 @@ Plans:
   3. Release train leaves on schedule (biweekly) regardless of scope
   4. Release captain rotation is established with clear ownership
   5. Definition of releasable is documented (crash-free rate, known bugs, test pass rate)
-**Plans**: TBD
+**Plans**: 4 plans in 3 waves
 
 Plans:
-- [ ] 04-01: Trunk-based branching strategy
-- [ ] 04-02: Release branch protocol and conventions
-- [ ] 04-03: Release train and captain rotation
-- [ ] 04-04: Releasable criteria definition
+- [ ] 04-01-PLAN.md — Trunk-based branching strategy and feature branch conventions
+- [ ] 04-02-PLAN.md — Release branch protocol with cherry-pick workflow
+- [ ] 04-03-PLAN.md — Release train schedule and captain rotation
+- [ ] 04-04-PLAN.md — Definition of releasable criteria
 
 ### Phase 5: Risk-Based QE
 **Goal**: QE tests what changed and its blast radius, not full regression restart
