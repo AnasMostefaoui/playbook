@@ -120,11 +120,16 @@ Recent decisions affecting current work:
 - [06-05]: 5% failure rate threshold defines flaky test
 - [06-05]: 24-hour quarantine SLA for flaky tests
 - [06-05]: 2-week maximum quarantine before removal
+- [06-POST]: Existing E2E infrastructure: WDIO (`/__tests__/ui/`, 147 features, 119 WIP) + CodeceptJS (`/tests/`, 6 features)
+- [06-POST]: Maestro adopted for developer-owned E2E (shift-left), replacing Detox evaluation
+- [06-POST]: CodeceptJS deprecated immediately (redundant with WDIO)
+- [06-POST]: WDIO maintained by QA during transition, gradual sunset over Q2-Q3
+- [06-POST]: Developers write Maestro tests for new features (target: 80% of PRs include E2E)
+- [06-POST]: Migration path: Maestro P0 now → Maestro P1 month 2-3 → WDIO sunset month 4-6
 
 ### Research Flags
 
 - Phase 7 (OTA Integration): HIGH priority research needed for Stallion production readiness
-- Phase 6 (Test Automation): LOW priority - Maestro CI stability if E2E setup unknown
 
 ### Pending Todos
 

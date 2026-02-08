@@ -365,30 +365,59 @@ These journeys run during **release validation** only. Should pass but not block
 
 ## Automation Priority Matrix
 
-| # | Journey | Priority | Risk Level | Automated? | Suite | Est. Runtime | Notes |
-|---|---------|----------|------------|------------|-------|--------------|-------|
-| 1 | App Launch | P0 | Critical | Yes | Smoke | 30s | Foundation for all tests |
-| 2 | Authentication | P0 | Critical | Yes | Smoke | 45s | Implemented in 06-01 |
-| 3 | Video Playback | P0 | Critical | Yes | Smoke | 60s | Implemented in 06-01 |
-| 4 | Payment/Subscription | P0 | Critical | Yes | Smoke | 45s | Implemented in 06-01 |
-| 5 | User Registration | P1 | High | Planned | Regression | 60s | Phase 2 automation |
-| 6 | Video Search | P1 | High | Planned | Regression | 45s | Phase 2 automation |
-| 7 | Content Browsing | P1 | Medium | Planned | Regression | 60s | Phase 2 automation |
-| 8 | Profile Management | P1 | Medium | Planned | Regression | 45s | Phase 2 automation |
-| 9 | Settings | P1 | Low | Planned | Regression | 30s | Phase 2 automation |
-| 10 | Push Notifications | P1 | Medium | Planned | Regression | 45s | Platform-specific |
-| 11 | Offline Content | P1 | High | Planned | Regression | 90s | Complex setup |
-| 12 | Social Sharing | P2 | Low | Backlog | Release | 30s | Phase 3 automation |
-| 13 | Content Download | P2 | Low | Backlog | Release | 60s | Phase 3 automation |
-| 14 | Parental Controls | P2 | Medium | Backlog | Release | 45s | Compliance |
-| 15 | Accessibility | P2 | Medium | Backlog | Release | 60s | Compliance |
-| 16 | Deep Linking | P2 | Low | Backlog | Release | 45s | Multiple variations |
+| # | Journey | Priority | Risk Level | Framework | Owner | Suite | Est. Runtime | Notes |
+|---|---------|----------|------------|-----------|-------|-------|--------------|-------|
+| 1 | App Launch | P0 | Critical | Maestro | Devs | Smoke | 30s | New in Maestro |
+| 2 | Authentication | P0 | Critical | Maestro | Devs | Smoke | 45s | New in Maestro |
+| 3 | Video Playback | P0 | Critical | Maestro | Devs | Smoke | 60s | New in Maestro |
+| 4 | Payment/Subscription | P0 | Critical | Maestro | Devs | Smoke | 45s | New in Maestro |
+| 5 | User Registration | P1 | High | Maestro | Devs | Regression | 60s | New in Maestro |
+| 6 | Video Search | P1 | High | WDIO (legacy) | QA | Regression | 45s | Existing coverage |
+| 7 | Content Browsing | P1 | Medium | WDIO (legacy) | QA | Regression | 60s | Existing coverage |
+| 8 | Profile Management | P1 | Medium | WDIO (legacy) | QA | Regression | 45s | Existing 80 features |
+| 9 | Settings | P1 | Low | WDIO (legacy) | QA | Regression | 30s | Existing coverage |
+| 10 | Push Notifications | P1 | Medium | WDIO (legacy) | QA | Regression | 45s | Existing 8 features |
+| 11 | Offline Content | P1 | High | Maestro | Devs | Regression | 90s | New in Maestro |
+| 12 | Social Sharing | P2 | Low | Backlog | - | Release | 30s | Future |
+| 13 | Content Download | P2 | Low | Backlog | - | Release | 60s | Future |
+| 14 | Parental Controls | P2 | Medium | Backlog | - | Release | 45s | Compliance |
+| 15 | Accessibility | P2 | Medium | Backlog | - | Release | 60s | Compliance |
+| 16 | Deep Linking | P2 | Low | Backlog | - | Release | 45s | Multiple variations |
 
 **Summary:**
-- **P0 (Smoke):** 4 journeys, ~3 min runtime
-- **P1 (Regression):** 7 journeys, ~7 min runtime
-- **P2 (Release):** 5 journeys, ~4 min runtime
+- **P0 (Smoke):** 4 journeys, ~3 min runtime — **Maestro (developers)**
+- **P1 (Regression):** 7 journeys, ~7 min runtime — Mixed (Maestro new, WDIO legacy)
+- **P2 (Release):** 5 journeys, ~4 min runtime — Backlog
 - **Total:** 16 journeys identified for E2E coverage
+
+## Existing Coverage Assessment
+
+### Current WDIO Coverage (`/__tests__/ui/`)
+
+The existing WebDriverIO setup has **147 feature files** but **119 are marked `@wip`**. Only **4 stable `@smoke` tests** exist.
+
+| Module | Features | WIP | Stable | Notes |
+|--------|----------|-----|--------|-------|
+| Profile | 80 | ~75 | ~5 | Auth, settings, privacy |
+| Topics | 29 | ~25 | ~4 | Search, filtering |
+| News | 16 | ~12 | ~4 | Feed, stories |
+| Watch | 10 | ~7 | ~3 | Video playback |
+| Onboarding | 4 | ~2 | ~2 | Setup flows |
+| Notifications | 8 | ~6 | ~2 | Push handling |
+
+**Implication:** Existing WDIO tests provide partial coverage but high WIP rate indicates instability. Use for legacy regression while building Maestro coverage.
+
+### Current CodeceptJS Coverage (`/tests/`)
+
+The CodeceptJS setup has **6 stable feature files**:
+- `home.feature` - Home feed
+- `watch.feature` - Video playback
+- `search.feature` - Search
+- `sections.feature` - Categories
+- `settings.feature` - Preferences
+- `arabic_device_lang.feature` - Language testing
+
+**Recommendation:** Deprecate CodeceptJS. Coverage overlaps with WDIO and Maestro will replace both.
 
 ---
 
@@ -421,56 +450,81 @@ From Phase 5 Risk-Based QE decisions:
 
 ## Test Expansion Roadmap
 
-### Phase 1: P0 Smoke Suite (Current)
+### Strategy: Shift-Left with Maestro
 
-**Timeline:** Now
-**Scope:** 4 P0 journeys
-**Execution:** Every merge to main
-**Status:** Skeleton flows implemented (06-01)
+**Key Decision:** Developers own E2E tests. Maestro enables this by removing framework friction.
+
+See [E2E Framework Strategy](./e2e-framework-evaluation.md) for full rationale.
+
+### Phase 1: Maestro P0 Smoke Suite (Now)
+
+**Timeline:** Week 1-2
+**Scope:** 4 P0 journeys in Maestro
+**Owner:** Developers
+**Execution:** Every PR and merge to main
+
+**What Developers Write:**
+```yaml
+# .maestro/flows/smoke/login.yaml
+appId: com.aljazeera.mobile
+---
+- launchApp
+- tapOn: "Sign In"
+- inputText:
+    id: "email-input"
+    text: "test@example.com"
+- inputText:
+    id: "password-input"
+    text: "password123"
+- tapOn: "Login"
+- assertVisible: "Home"
+```
 
 **Next Steps:**
-1. Map testIDs to actual app elements
-2. Validate flows run on real app
-3. Integrate with CI workflow (06-02 Task 3)
-4. Stabilize and tune timeouts
+1. Install Maestro: `brew install maestro`
+2. Run `maestro studio` to discover element IDs
+3. Write 4 P0 flows in `.maestro/flows/smoke/`
+4. Add to CI workflow
+5. Validate <3 min execution time
 
 ---
 
-### Phase 2: P1 Regression Suite
+### Phase 2: Maestro P1 + Legacy WDIO (Month 2-3)
 
-**Timeline:** After P0 stabilization
-**Scope:** 7 P1 journeys
-**Execution:** Nightly (triggered or scheduled)
+**Timeline:** After P0 stabilized
+**New Scope:** Registration, Offline in Maestro (developers)
+**Legacy Scope:** Search, Browsing, Profile, Settings, Notifications in WDIO (QA maintains)
+**Execution:** Nightly
 
 **Implementation Approach:**
-1. Prioritize by risk level (Registration, Search, Offline first)
-2. Add 1-2 journeys per week
-3. Monitor flake rate during rollout
-4. Promote stable tests to nightly run
+1. Developers add Maestro tests for new features
+2. QA stabilizes existing WDIO `@wip` tests (or marks for deprecation)
+3. Gradually migrate stable WDIO tests to Maestro
+4. Track coverage overlap
 
 **Success Criteria:**
-- <5% flake rate per journey
-- Full suite runs in <15 minutes
-- Results visible in dashboard
+- Developers adding tests with feature PRs (80% target)
+- <5% flake rate for Maestro tests
+- WDIO flake rate documented and improving
 
 ---
 
-### Phase 3: P2 Release Suite
+### Phase 3: Full Maestro + WDIO Sunset (Month 4-6)
 
-**Timeline:** After P1 coverage complete
-**Scope:** 5 P2 journeys
-**Execution:** Before release branch cut
+**Timeline:** After 50% coverage in Maestro
+**Scope:** All 16 journeys in Maestro
+**Decision Point:** Sunset WDIO or keep for edge cases
 
 **Implementation Approach:**
-1. Implement during release week slack time
-2. Focus on compliance (parental, accessibility) first
-3. Add edge case variations
-4. Run as part of release captain checklist
+1. Migrate remaining stable WDIO tests to Maestro
+2. Evaluate WDIO value (complex scenarios only?)
+3. Deprecate CodeceptJS completely
+4. Consolidate to single E2E framework
 
 **Success Criteria:**
-- Coverage of regulatory requirements
-- <5% flake rate
-- Results documented in release notes
+- Single E2E framework (Maestro)
+- Developer test adoption >80%
+- Total E2E execution <15 min
 
 ---
 
@@ -504,5 +558,17 @@ From Phase 5 Risk-Based QE decisions:
 
 ---
 
+## Framework Transition Summary
+
+| What | From | To | When |
+|------|------|-----|------|
+| P0 Smoke | None stable | Maestro | Now |
+| P1 New Features | - | Maestro | Ongoing |
+| P1 Legacy | WDIO (119 WIP) | Maintain → Migrate | Q2 |
+| CodeceptJS | 6 features | **Deprecated** | Immediate |
+| Sauce Labs | WDIO/CodeceptJS | Maestro Cloud | Q3 |
+
+---
+
 *Last Updated: 2026-02-08*
-*Owner: QE Team*
+*Owner: Developers (E2E), QE (Legacy/Exploratory)*

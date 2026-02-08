@@ -1,177 +1,274 @@
-# E2E Framework Evaluation: Maestro vs Detox
+# E2E Framework Strategy: Maestro Adoption for Shift-Left
 
-**Status:** In Progress
+**Status:** Decision Made
 **Last Updated:** 2026-02-08
-**Decision Due:** TBD (after proof-of-concept completion)
+**Decision:** Adopt Maestro for developer-owned E2E; migrate from existing WDIO/CodeceptJS
 
-## Purpose
+## Executive Summary
 
-This document captures the evaluation criteria, proof-of-concept results, and final recommendation for selecting an E2E testing framework for the UMP mobile application.
+After assessing the existing E2E infrastructure (`/tests` with CodeceptJS, `/__tests__/ui` with WebDriverIO), we recommend adopting **Maestro** for new E2E tests written by developers as part of shift-left testing.
 
-Per research, premature framework commitment without proof-of-concept is a common pitfall. This evaluation implements the same 3 P0 journeys (login, video playback, payment) in both Maestro and Detox to enable evidence-based decision-making.
+**Key Insight:** Developers won't write tests if the framework is painful. The current 119/151 WIP tests in WebDriverIO indicate framework friction is blocking adoption.
 
-## Criteria Matrix
+## Current State Assessment
 
-| Criteria | Weight | Maestro | Detox | Notes |
-|----------|--------|---------|-------|-------|
-| **Setup time** | HIGH | ~5 min | 2-4 hours | Maestro: no app changes; Detox: native config required |
-| **Test authoring speed** | HIGH | Fast (YAML) | Medium (JS) | YAML accessible to QA; JS familiar to devs |
-| **Synchronization reliability** | HIGH | Good (smart waits) | Excellent (gray-box) | Detox has deeper RN integration |
-| **Maintenance burden** | MEDIUM | Low | Medium | Detox requires native build updates |
-| **CI integration** | HIGH | Excellent | Good | Both integrate; Maestro has dedicated cloud |
-| **Team familiarity** | HIGH | QA-friendly | Dev-friendly | Consider who writes E2E tests |
-| **Cross-platform/WebViews** | MEDIUM | Excellent | Limited | Maestro handles WebViews well |
-| **Debugging experience** | MEDIUM | Good (Studio) | Good | Both have debugging tools |
+### Existing E2E Infrastructure
 
-### Weight Definitions
+| Location | Framework | Status | Tests | Ownership |
+|----------|-----------|--------|-------|-----------|
+| `/tests` | CodeceptJS + Appium | Active | ~6 features (stable) | QA |
+| `/__tests__/ui` | WebDriverIO + Appium | Active | 147 features (119 WIP) | QA |
 
-- **HIGH:** Critical for team velocity and test reliability
-- **MEDIUM:** Important but not blocking
+**Problem:** Two parallel frameworks doing the same thing, high WIP rate indicates friction.
 
-## Decision Matrix
+### Why Current Frameworks Block Shift-Left
 
-Use this matrix to guide framework selection based on team profile:
+| Barrier | Impact on Developers |
+|---------|---------------------|
+| 2-4 hour setup time | "I'll add a test later" (never happens) |
+| Appium flakiness | Debugging takes longer than feature dev |
+| TypeScript boilerplate | 50+ lines for simple test |
+| Async/wait complexity | Race conditions, explicit waits |
+| CI debugging | No visual tools, console logs only |
 
-| Team Profile | Recommended Framework | Rationale |
-|--------------|----------------------|-----------|
-| JavaScript-centric developers writing tests | Detox | Familiar language, deep RN debugging |
-| QA team owns E2E, mixed technical levels | Maestro | YAML syntax, lower barrier to entry |
-| Heavy WebView usage in app | Maestro | Native WebView support |
-| Performance-critical CI pipelines | Detox | Faster execution, gray-box sync |
-| Minimal setup/maintenance priority | Maestro | No native config changes |
-| Deep React Native debugging needs | Detox | Full RN lifecycle access |
+## Decision: Maestro for Developer-Owned E2E
 
-## Proof-of-Concept Requirements
+### Why Maestro for Shift-Left
 
-### Journeys to Implement
+| Factor | Maestro Advantage |
+|--------|-------------------|
+| **Time to first test** | 10 min vs 2-4 hours |
+| **Test authoring** | 5-10 min per flow |
+| **Developer friction** | Low (YAML, no boilerplate) |
+| **Debugging** | `maestro studio` visual tool |
+| **Flakiness** | Built-in smart waits, low maintenance |
+| **PR workflow** | Write YAML, push, CI runs |
 
-Per Phase 5 decisions, the P0 journeys are:
-1. **Login Flow** - Authentication with valid credentials
-2. **Video Playback** - Navigate to video, start playback
-3. **Payment/Subscription** - Select plan, verify payment form
+### Developer Experience Comparison
 
-### Implementation Locations
+**Maestro (proposed for developers):**
+```yaml
+# Complete test - no setup, no boilerplate
+appId: com.aljazeera.mobile
+---
+- launchApp
+- tapOn: "Watch"
+- assertVisible: "Live"
+- tapOn: "Live"
+- assertVisible: "video-player"
+```
 
-| Framework | Location | Files |
-|-----------|----------|-------|
-| Maestro | `.maestro/flows/` | `auth/login-flow.yaml`, `video/playback-flow.yaml`, `payment/subscription-flow.yaml` |
-| Detox | `e2e/` | `auth/login.test.js`, `video/playback.test.js`, `payment/subscription.test.js` |
+**WebDriverIO (current):**
+```typescript
+import { expect } from '@wdio/globals';
+import WatchScreen from '../screens/tabs/watch/watch-screen.mts';
+import { waitForElement } from '../helpers/waits/wait.helpers.mts';
 
-### Metrics to Measure
+describe('Watch Tab', () => {
+  before(async () => {
+    await driver.launchApp();
+  });
 
-| Metric | How to Measure |
-|--------|----------------|
-| Implementation time | Hours to write each journey |
-| Stability (10 runs) | Pass rate over 10 consecutive runs |
-| CI integration effort | Hours to set up in GitHub Actions |
-| Maintenance simulation | Time to update after UI change |
+  it('should play live video', async () => {
+    await waitForElement(WatchScreen.watchTab, 10000);
+    await WatchScreen.watchTab.click();
+    await expect(WatchScreen.liveButton).toBeDisplayed();
+    await WatchScreen.liveButton.click();
+    await waitForElement(WatchScreen.videoPlayer, 15000);
+    await expect(WatchScreen.videoPlayer).toBeDisplayed();
+  });
+});
+```
 
-## Proof-of-Concept Results
+**Which one will a developer add when shipping a feature?**
 
-**Status:** Not started
+## Migration Strategy
 
-### Maestro Results
+### Phase 1: Parallel Adoption (Now)
 
-| Journey | Implementation Time | Stability (10 runs) | Notes |
-|---------|---------------------|---------------------|-------|
-| Login | TBD | TBD | |
-| Video Playback | TBD | TBD | |
-| Payment | TBD | TBD | |
+- **New features:** Developers write Maestro tests in `.maestro/flows/`
+- **Legacy regression:** QA maintains WDIO in `/__tests__/ui/`
+- **Deprecate immediately:** CodeceptJS in `/tests` (redundant)
 
-**CI Integration Effort:** TBD
-**Maintenance Simulation:** TBD
+### Phase 2: Coverage Transfer (Q2)
 
-### Detox Results
+- Identify stable WDIO tests covering P0/P1 journeys
+- Rewrite in Maestro (faster to rewrite than maintain)
+- Verify coverage parity
+- Reduce WDIO scope to edge cases only
 
-| Journey | Implementation Time | Stability (10 runs) | Notes |
-|---------|---------------------|---------------------|-------|
-| Login | TBD | TBD | |
-| Video Playback | TBD | TBD | |
-| Payment | TBD | TBD | |
+### Phase 3: Full Transition (Q3-Q4)
 
-**CI Integration Effort:** TBD
-**Maintenance Simulation:** TBD
+- All P0/P1 journeys in Maestro
+- WDIO for complex scenarios only (if any)
+- Single E2E framework ownership
 
-## Evaluation Process
+### Migration Timeline
 
-1. **Setup Phase (Day 1-2)**
-   - [ ] Install both frameworks
-   - [ ] Configure basic project setup
-   - [ ] Verify "hello world" test works in both
+| Milestone | Target | Criteria |
+|-----------|--------|----------|
+| Maestro smoke suite | Week 2 | 4 P0 journeys passing |
+| 50% P1 coverage | Month 2 | 4/7 P1 journeys in Maestro |
+| WDIO sunset decision | Month 3 | Evaluate remaining WDIO value |
+| Full Maestro coverage | Month 6 | All 16 journeys automated |
 
-2. **Implementation Phase (Day 3-5)**
-   - [ ] Implement login flow in both frameworks
-   - [ ] Implement video playback in both frameworks
-   - [ ] Implement payment flow in both frameworks
-   - [ ] Document implementation time for each
+## Framework Ownership Matrix
 
-3. **Stability Testing (Day 6)**
-   - [ ] Run each journey 10 times per framework
-   - [ ] Document pass/fail rates
-   - [ ] Note any flakiness patterns
+| Test Type | Framework | Owner | Trigger |
+|-----------|-----------|-------|---------|
+| P0 smoke (new) | Maestro | Developers | Every PR/merge |
+| P1 regression (new) | Maestro | Developers | Nightly |
+| Legacy regression | WDIO | QA | Nightly (sunset path) |
+| Exploratory | Manual | QA | Release validation |
 
-4. **CI Integration (Day 7-8)**
-   - [ ] Set up Maestro in GitHub Actions
-   - [ ] Set up Detox in GitHub Actions
-   - [ ] Compare setup complexity and run times
+## CI Integration
 
-5. **Maintenance Simulation (Day 9)**
-   - [ ] Simulate UI element ID change
-   - [ ] Update tests in both frameworks
-   - [ ] Compare maintenance effort
+### Maestro CI Setup
 
-6. **Decision Meeting (Day 10)**
-   - [ ] Present results to team
-   - [ ] Discuss team preferences
-   - [ ] Make final framework selection
+```yaml
+# .github/workflows/e2e-smoke.yml
+name: E2E Smoke Tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
 
-## Recommendation Guidance
+jobs:
+  maestro-smoke:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
 
-### Factors to Consider
+      - name: Install Maestro
+        run: |
+          curl -Ls "https://get.maestro.mobile.dev" | bash
+          echo "$HOME/.maestro/bin" >> $GITHUB_PATH
 
-When making the final decision, the team should evaluate:
+      - name: Build app
+        run: npm run build:ios:debug
 
-1. **Who primarily writes E2E tests?**
-   - QE team only: Maestro (YAML is more accessible)
-   - Developers and QE: Detox (JavaScript familiar to devs)
+      - name: Run P0 smoke suite
+        run: |
+          maestro test .maestro/flows/smoke/ \
+            --format junit \
+            --output maestro-results.xml
+        timeout-minutes: 10
 
-2. **WebView usage in the app**
-   - Heavy WebView usage: Maestro (native support)
-   - Minimal WebViews: Either framework
+      - name: Upload results
+        uses: actions/upload-artifact@v4
+        with:
+          name: maestro-results
+          path: maestro-results.xml
+```
 
-3. **CI integration approach**
-   - Want dedicated E2E cloud: Maestro Cloud
-   - Already invested in Sauce Labs: Either (both integrate)
+### Maestro Cloud (Optional)
 
-4. **Team JavaScript proficiency**
-   - Strong JS skills: Detox advantage
-   - Mixed skill levels: Maestro advantage
+For cloud device matrix testing:
 
-5. **Long-term maintenance capacity**
-   - Limited E2E maintenance time: Maestro (lower upkeep)
-   - Dedicated E2E maintenance: Either framework
+```bash
+# Upload to Maestro Cloud
+maestro cloud --app-file app.apk .maestro/flows/smoke/
 
-### Default Recommendation
+# With device matrix
+maestro cloud \
+  --app-file app.apk \
+  --device "iPhone 15" \
+  --device "Pixel 8" \
+  .maestro/flows/
+```
 
-If proof-of-concept shows similar results:
+## Sauce Labs Consideration
 
-- **Lean Maestro** if QE owns E2E per Phase 5 ownership matrix
-- **Lean Detox** if developers will be heavily involved in E2E
+**Current investment:** Both WDIO and CodeceptJS use Sauce Labs for cloud devices.
 
-## Final Decision
+**Recommendation:**
+- Continue Sauce Labs for legacy WDIO tests during transition
+- Evaluate Maestro Cloud for new tests (simpler integration)
+- Sunset Sauce Labs when WDIO is deprecated
 
-**Framework Selected:** TBD
-**Decision Date:** TBD
-**Decision Maker(s):** TBD
-**Rationale:** TBD
+| Scenario | Platform |
+|----------|----------|
+| Maestro smoke (PR) | Local simulator (fast) |
+| Maestro nightly | Maestro Cloud (device matrix) |
+| WDIO legacy | Sauce Labs (existing setup) |
+
+## Success Metrics
+
+### Developer Adoption
+
+| Metric | Target | Measurement |
+|--------|--------|-------------|
+| Tests added with features | 80% of features | PR includes `.maestro/` changes |
+| Time to add test | <15 min | Developer survey |
+| Framework satisfaction | >8/10 | Quarterly survey |
+
+### Test Quality
+
+| Metric | Target | Current (WDIO) |
+|--------|--------|----------------|
+| Flake rate | <5% | Unknown (119 WIP suggests high) |
+| P0 pass rate | 100% | N/A |
+| WIP tests | 0% | 79% (119/151) |
+
+### CI Performance
+
+| Metric | Target |
+|--------|--------|
+| Smoke suite runtime | <3 min test execution |
+| Total CI time (with build) | <10 min |
+| Nightly suite runtime | <15 min |
+
+## Risk Mitigation
+
+| Risk | Mitigation |
+|------|------------|
+| Maestro maturity concerns | Start with P0 only, validate before full adoption |
+| Team learning curve | YAML is simpler than current stack |
+| Sauce Labs investment | Gradual transition, use Maestro Cloud |
+| Complex test scenarios | Keep WDIO for edge cases if needed |
+| React Native quirks | Maestro has first-class RN support |
+
+## Decision Record
+
+**Decision:** Adopt Maestro for developer-owned E2E testing
+
+**Date:** 2026-02-08
+
+**Rationale:**
+1. Current frameworks have high friction (119/151 WIP tests)
+2. Shift-left requires developer-friendly tooling
+3. Maestro's YAML simplicity enables developers to write tests
+4. Built-in stability reduces flakiness debugging
+5. Faster feedback loop (10 min vs current CI times)
+
+**Trade-offs Accepted:**
+- New framework to learn (mitigated by simpler syntax)
+- Migration effort from WDIO (phased approach)
+- Maestro Cloud cost (offset by Sauce Labs reduction)
+
+**Alternatives Rejected:**
+- **Detox:** Similar complexity to WDIO, not solving friction problem
+- **Consolidate to WDIO:** Doesn't address developer adoption barrier
+- **Keep both + add Maestro:** Three frameworks is maintenance hell
+
+## Next Steps
+
+1. [ ] Install Maestro locally: `brew install maestro`
+2. [ ] Run `maestro studio` against dev build
+3. [ ] Implement 4 P0 smoke flows in `.maestro/flows/smoke/`
+4. [ ] Add Maestro to CI workflow
+5. [ ] Document migration guide for existing WDIO tests
+6. [ ] Communicate deprecation timeline for CodeceptJS
 
 ## References
 
-- [Phase 5: P0 Journey Definition](../../.planning/phases/05-risk-based-qe/05-02-SUMMARY.md)
-- [Phase 6: Test Automation Research](../../.planning/phases/06-test-automation/06-RESEARCH.md)
-- Maestro flows: `.maestro/flows/`
-- Detox tests: `e2e/`
+- [Maestro Documentation](https://maestro.mobile.dev/)
+- [Maestro Cloud](https://cloud.mobile.dev/)
+- [Current WDIO Setup](/__tests__/ui/)
+- [Current CodeceptJS Setup](/tests/)
 
 ---
 
-*This document is updated as proof-of-concept progresses.*
+*Decision Owner: Engineering Manager*
+*Last Updated: 2026-02-08*
