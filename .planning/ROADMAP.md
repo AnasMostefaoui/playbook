@@ -158,19 +158,20 @@ Plans:
 **Goal**: Reduced coupling means changes have smaller blast radius
 **Depends on**: Phase 5 (QE identifies coupling hotspots during risk assessment)
 **Requirements**: ARCH-01, ARCH-02, ARCH-03, ARCH-04, ARCH-05
+**Research**: Complete (08-RESEARCH.md) - Feature-based modular architecture, dependency-cruiser, ADR process
 **Success Criteria** (what must be TRUE):
   1. Separation of concerns principles are documented and followed
   2. Coupling hotspots are identified and documented
   3. Module boundaries between features/domains are defined
   4. ADR process is established for architecture decisions
   5. Refactoring roadmap prioritizes high-coupling areas
-**Plans**: TBD
+**Plans**: 4 plans in 2 waves
 
 Plans:
-- [ ] 08-01: Separation of concerns principles
-- [ ] 08-02: Coupling hotspot identification
-- [ ] 08-03: Module boundaries and ADR process
-- [ ] 08-04: Refactoring roadmap
+- [ ] 08-01-PLAN.md — Separation of concerns principles and dependency rules (ARCH-01)
+- [ ] 08-02-PLAN.md — Coupling hotspot identification and analysis script (ARCH-02)
+- [ ] 08-03-PLAN.md — Module boundaries with dependency-cruiser and ADR process (ARCH-03, ARCH-04)
+- [ ] 08-04-PLAN.md — Refactoring roadmap prioritizing high-coupling areas (ARCH-05)
 
 ### Phase 9: Documentation
 **Goal**: Process knowledge is captured in runbooks for sustainable operations
