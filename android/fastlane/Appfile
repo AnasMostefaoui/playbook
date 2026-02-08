@@ -1,0 +1,5 @@
+# android/fastlane/Appfile
+# App identifiers for Fastlane
+
+json_key_file ENV["GOOGLE_PLAY_JSON_KEY"]  # Path to service account JSON
+package_name ENV["PACKAGE_NAME"] || "com.company.app"

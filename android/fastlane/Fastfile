@@ -1,0 +1,157 @@
+# android/fastlane/Fastfile
+# Android release automation
+
+default_platform(:android)
+
+platform :android do
+  # ----- Build Lanes -----
+
+  desc "Build debug APK"
+  lane :build_debug do
+    gradle(
+      task: "clean assembleDebug"
+    )
+  end
+
+  desc "Build release APK"
+  lane :build_release do
+    gradle(
+      task: "clean assembleRelease",
+      properties: signing_properties
+    )
+  end
+
+  desc "Build release AAB (App Bundle)"
+  lane :build_bundle do
+    gradle(
+      task: "clean bundleRelease",
+      properties: signing_properties
+    )
+  end
+
+  # ----- Deploy Lanes -----
+
+  desc "Upload to Play Store internal testing"
+  lane :internal do
+    build_bundle
+
+    upload_to_play_store(
+      track: "internal",
+      release_status: "completed",
+      aab: lane_context[SharedValues::GRADLE_AAB_OUTPUT_PATH]
+    )
+
+    slack_notify("Android uploaded to internal testing")
+  end
+
+  desc "Upload to Play Store beta"
+  lane :beta do
+    build_bundle
+
+    upload_to_play_store(
+      track: "beta",
+      release_status: "completed",
+      aab: lane_context[SharedValues::GRADLE_AAB_OUTPUT_PATH]
+    )
+
+    slack_notify("Android beta uploaded to Play Store")
+  end
+
+  desc "Submit to Play Store production (staged rollout)"
+  lane :release do |options|
+    rollout = options[:rollout] || 0.1  # Default 10% rollout
+
+    build_bundle
+
+    upload_to_play_store(
+      track: "production",
+      release_status: "inProgress",
+      rollout: rollout.to_s,
+      aab: lane_context[SharedValues::GRADLE_AAB_OUTPUT_PATH]
+    )
+
+    slack_notify("Android production release started (#{(rollout * 100).to_i}% rollout)")
+  end
+
+  desc "Promote beta to production"
+  lane :promote_to_production do |options|
+    rollout = options[:rollout] || 0.1
+
+    upload_to_play_store(
+      track: "beta",
+      track_promote_to: "production",
+      rollout: rollout.to_s
+    )
+
+    slack_notify("Android promoted to production (#{(rollout * 100).to_i}% rollout)")
+  end
+
+  desc "Increase production rollout"
+  lane :rollout do |options|
+    percentage = options[:percentage] || 1.0
+
+    upload_to_play_store(
+      track: "production",
+      rollout: percentage.to_s,
+      skip_upload_aab: true,
+      skip_upload_apk: true,
+      skip_upload_metadata: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true
+    )
+
+    slack_notify("Android rollout increased to #{(percentage * 100).to_i}%")
+  end
+
+  # ----- One-Command Ship -----
+
+  desc "Complete release: build, sign, upload, staged rollout"
+  lane :ship do |options|
+    version_name = options[:version]
+    rollout = options[:rollout] || 0.1
+
+    # Bump version if specified
+    if version_name
+      android_set_version_name(
+        version_name: version_name,
+        gradle_file: "app/build.gradle"
+      )
+    end
+
+    # Increment version code
+    android_set_version_code(
+      gradle_file: "app/build.gradle"
+    )
+
+    # Build and deploy
+    release(rollout: rollout)
+
+    # Tag release
+    version = android_get_version_name(gradle_file: "app/build.gradle")
+    build = android_get_version_code(gradle_file: "app/build.gradle")
+
+    add_git_tag(tag: "android/v#{version}+#{build}")
+    push_git_tags
+  end
+
+  # ----- Helpers -----
+
+  private_lane :signing_properties do
+    {
+      "android.injected.signing.store.file" => ENV["KEYSTORE_PATH"],
+      "android.injected.signing.store.password" => ENV["KEYSTORE_PASSWORD"],
+      "android.injected.signing.key.alias" => ENV["KEY_ALIAS"],
+      "android.injected.signing.key.password" => ENV["KEY_PASSWORD"]
+    }
+  end
+
+  private_lane :slack_notify do |message|
+    if ENV["SLACK_WEBHOOK"]
+      slack(
+        message: message,
+        slack_url: ENV["SLACK_WEBHOOK"],
+        default_payloads: [:git_branch, :last_git_commit]
+      )
+    end
+  end
+end
