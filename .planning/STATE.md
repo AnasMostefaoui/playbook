@@ -164,6 +164,9 @@ Recent decisions affecting current work:
 - [08-04]: Small focused refactoring over big-bang rewrites (5-15 files max)
 - [08-04]: P1-P4 prioritization: Critical (2 sprints), High (quarter), Medium (opportunistic), Low (defer)
 - [08-04]: Every refactoring ticket linked to hotspot analysis for business justification
+- [09-01]: Thin runbook format - links to playbook docs rather than duplicating content
+- [09-01]: 30 verification steps ensure each procedure step can be confirmed
+- [09-01]: 18 cross-links to existing playbook documents for detailed context
 - [09-02]: 55-minute total time target for environment setup
 - [09-02]: Each onboarding step includes explicit verification command or expected output
 - [09-02]: Deep dives link OUT to playbook docs, not embedded
