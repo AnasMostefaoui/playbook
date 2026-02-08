@@ -123,14 +123,14 @@ Plans:
   3. Unit test coverage targets are defined and enforced
   4. Visual regression testing catches UI component changes
   5. Device matrix testing covers representative iOS and Android devices
-**Plans**: TBD
+**Plans**: 5 plans in 2 waves
 
 Plans:
-- [ ] 06-01: E2E framework evaluation and setup
-- [ ] 06-02: Critical user journey E2E tests
-- [ ] 06-03: Unit test improvement and coverage targets
-- [ ] 06-04: Visual regression and system integration tests
-- [ ] 06-05: Device matrix and test stability monitoring
+- [ ] 06-01-PLAN.md — E2E framework evaluation (Maestro vs Detox proof-of-concept)
+- [ ] 06-02-PLAN.md — Critical user journey E2E tests and smoke suite
+- [ ] 06-03-PLAN.md — Unit test guide and Jest coverage enforcement
+- [ ] 06-04-PLAN.md — Visual regression and integration testing patterns
+- [ ] 06-05-PLAN.md — Device matrix and flaky test management
 
 ### Phase 7: OTA Integration
 **Goal**: JS-only changes ship in hours via OTA; native changes follow store release path
