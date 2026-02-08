@@ -15,7 +15,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 1: Feature Flags** - Abstraction layer enabling safe incomplete work merges
 - [x] **Phase 2: CI Pipeline** - Automated quality gates on every PR
 - [x] **Phase 3: Developer Workflow** - PR review, pairing, and quality culture
-- [ ] **Phase 4: Trunk-Based Development** - Single source of truth branching strategy
+- [x] **Phase 4: Trunk-Based Development** - Single source of truth branching strategy
 - [ ] **Phase 5: Risk-Based QE** - Smart testing that unblocks the QE bottleneck
 - [ ] **Phase 6: Test Automation** - Automated test coverage across all levels
 - [ ] **Phase 7: OTA Integration** - JS-only changes ship in hours, not weeks
@@ -104,14 +104,14 @@ Plans:
   3. Test levels are defined (unit/integration/E2E/exploratory) with clear ownership
   4. Bugs are triaged with severity, blast radius, and release impact
   5. Developers write tests as part of feature development (shift-left)
-**Plans**: TBD
+**Plans**: 5 plans in 2 waves
 
 Plans:
-- [ ] 05-01: Risk-based testing methodology
-- [ ] 05-02: Smoke test suite and test levels
-- [ ] 05-03: Bug triage framework
-- [ ] 05-04: Shift-left and CI test coverage enforcement
-- [ ] 05-05: QE workflow integration with trunk-based flow
+- [ ] 05-01-PLAN.md — Risk-based testing methodology and blast radius assessment
+- [ ] 05-02-PLAN.md — Smoke test suite and test levels with ownership matrix
+- [ ] 05-03-PLAN.md — Bug triage framework with severity/priority definitions
+- [ ] 05-04-PLAN.md — Shift-left testing and Jest coverage enforcement
+- [ ] 05-05-PLAN.md — QE workflow integration with trunk-based development
 
 ### Phase 6: Test Automation
 **Goal**: Automated tests cover critical paths so QE focuses on exploratory testing
@@ -202,8 +202,8 @@ Note: Phases 8 (Architecture) and 9 (Documentation) can run in parallel with lat
 | 1. Feature Flags | 3/3 | Complete | 2026-02-07 |
 | 2. CI Pipeline | 4/4 | Complete | 2026-02-07 |
 | 3. Developer Workflow | 3/3 | Complete | 2026-02-07 |
-| 4. Trunk-Based Development | 0/4 | Not started | - |
-| 5. Risk-Based QE | 0/5 | Not started | - |
+| 4. Trunk-Based Development | 4/4 | Complete | 2026-02-08 |
+| 5. Risk-Based QE | 0/5 | Planned | - |
 | 6. Test Automation | 0/5 | Not started | - |
 | 7. OTA Integration | 0/7 | Not started | - |
 | 8. Architecture | 0/4 | Not started | - |
@@ -217,4 +217,5 @@ Note: Phases 8 (Architecture) and 9 (Documentation) can run in parallel with lat
 *Phase 1 complete: 2026-02-07*
 *Phase 2 complete: 2026-02-07*
 *Phase 3 complete: 2026-02-07*
+*Phase 4 complete: 2026-02-08*
 *Depth: Comprehensive (9 phases, 39 plans)*
