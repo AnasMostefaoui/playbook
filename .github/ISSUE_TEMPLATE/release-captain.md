@@ -6,6 +6,8 @@ labels: release
 assignees: ''
 ---
 
+> **Runbook:** Follow the [Release Runbook](../../docs/runbooks/release-runbook.md) for detailed step-by-step procedures with verification steps.
+
 ## Release Info
 
 | Field | Value |
@@ -17,6 +19,8 @@ assignees: ''
 | **Previous Captain** | @previous-username |
 
 ## Pre-Cut (T-3 to T-2)
+
+See: [Release Runbook > Standard Release](../../docs/runbooks/release-runbook.md#standard-release)
 
 - [ ] Announce upcoming freeze in #mobile-releases
 - [ ] Review main branch health (CI passing)
@@ -109,6 +113,7 @@ Reference: [Releasable Criteria](../playbook/trunk-based-development/releasable-
 ---
 
 **References:**
+- [Release Runbook](../../docs/runbooks/release-runbook.md) - Step-by-step procedures with verification
 - [Release Train Schedule](../playbook/trunk-based-development/release-train.md) - Biweekly cadence and captain duties
 - [Release Branch Protocol](../playbook/trunk-based-development/release-branch-protocol.md) - Cherry-pick workflow
 - [Releasable Criteria](../playbook/trunk-based-development/releasable-criteria.md) - Go/no-go thresholds
