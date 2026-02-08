@@ -204,7 +204,7 @@ Note: Phases 8 (Architecture) and 9 (Documentation) can run in parallel with lat
 | 3. Developer Workflow | 3/3 | Complete | 2026-02-07 |
 | 4. Trunk-Based Development | 4/4 | Complete | 2026-02-08 |
 | 5. Risk-Based QE | 5/5 | Complete | 2026-02-08 |
-| 6. Test Automation | 0/5 | Not started | - |
+| 6. Test Automation | 1/5 | In progress | - |
 | 7. OTA Integration | 0/7 | Not started | - |
 | 8. Architecture | 0/4 | Not started | - |
 | 9. Documentation | 0/4 | Not started | - |
