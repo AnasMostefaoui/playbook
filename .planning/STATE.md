@@ -12,16 +12,16 @@ See: .planning/PROJECT.md (updated 2026-02-05)
 Phase: 7 of 9 (OTA Integration)
 Plan: 6 of 7 in current phase
 Status: In progress
-Last activity: 2026-02-08 — Completed 07-06-PLAN.md (Hotfix Fast Path)
+Last activity: 2026-02-08 — Completed 07-04-PLAN.md (Staged Rollouts and Monitoring Gates)
 
-Progress: [████████████████████░░░] 74% (29/39 plans complete)
+Progress: [█████████████████████░░] 82% (32/39 plans complete)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 29
-- Average duration: 4.8min
-- Total execution time: 139min
+- Total plans completed: 32
+- Average duration: 4.5min
+- Total execution time: 144min
 
 **By Phase:**
 
@@ -33,11 +33,11 @@ Progress: [████████████████████░░░
 | 04-trunk-based-development | 4/4 | 23min | 5.75min |
 | 05-risk-based-qe | 5/5 | 46min | 9.2min |
 | 06-test-automation | 5/5 | 18min | 3.6min |
-| 07-ota-integration | 3/7 | 7min | 2.3min |
+| 07-ota-integration | 6/7 | 12min | 2min |
 
 **Recent Trend:**
-- Last 5 plans: 06-05 (4min), 07-01 (2min), 07-02 (3min), 07-06 (2min)
-- Trend: Consistent, Phase 7 progressing
+- Last 5 plans: 07-02 (3min), 07-03 (2min), 07-04 (3min), 07-05 (2min), 07-06 (2min)
+- Trend: Consistent, Phase 7 nearly complete
 
 *Updated after each plan completion*
 
@@ -130,6 +130,13 @@ Recent decisions affecting current work:
 - [07-02]: Fingerprint policy for runtime versioning (automatic, prevents human error)
 - [07-02]: withStallion wrapper pattern with crashRecovery enabled by default
 - [07-02]: Four compatibility rules: matching runtime, native triggers change, multi-bundle support, Stallion enforcement
+- [07-03]: Package.json changes treated as native (conservative - may include native modules)
+- [07-03]: Override process requires developer explanation and reviewer verification
+- [07-04]: Automatic canary at 5%, manual advancement for 25%/50%/100%
+- [07-04]: Crash-free rate thresholds: 99.9% canary, 99.95% for advancement
+- [07-04]: Compressed rollout for hotfixes: 1-hour canary then 100%
+- [07-05]: Automatic rollback on crash-free <99.5% with Stallion crashRecovery
+- [07-05]: Rollback escalation path: Auto -> Manual CLI -> Stallion Console
 - [07-06]: Hotfix qualification: S0/S1 severity, >5% user impact, or P0 journey blocked
 - [07-06]: OTA Fast Path: 2-4 hours with compressed rollout (1 hour at 5%, then 100%)
 - [07-06]: Native Fast Path: 24-48 hours iOS, 4-12 hours Android (expedited review)
@@ -151,7 +158,7 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-08
-Stopped at: Completed 07-06-PLAN.md (Hotfix Fast Path)
+Stopped at: Completed 07-04-PLAN.md (Staged Rollouts and Monitoring Gates)
 Resume file: None
 
 ---
