@@ -10,18 +10,18 @@ See: .planning/PROJECT.md (updated 2026-02-05)
 ## Current Position
 
 Phase: 9 of 9 (Documentation)
-Plan: 2 of 4 in current phase
+Plan: 4 of 4 in current phase
 Status: In progress
-Last activity: 2026-02-08 — Completed 09-02-PLAN.md (Developer Onboarding)
+Last activity: 2026-02-08 — Completed 09-04-PLAN.md (DoD Workflow Integration)
 
-Progress: [████████████████████████] 97% (39/41 plans complete)
+Progress: [████████████████████████] 98% (40/41 plans complete)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 39
-- Average duration: 4.4min
-- Total execution time: 171min
+- Total plans completed: 40
+- Average duration: 4.3min
+- Total execution time: 172min
 
 **By Phase:**
 
@@ -35,11 +35,11 @@ Progress: [███████████████████████
 | 06-test-automation | 5/5 | 18min | 3.6min |
 | 07-ota-integration | 7/7 | 15min | 2.1min |
 | 08-architecture | 4/4 | 15min | 3.75min |
-| 09-documentation | 2/4 | 5min | 2.5min |
+| 09-documentation | 4/4 | 6min | 1.5min |
 
 **Recent Trend:**
-- Last 5 plans: 08-02 (2min), 08-03 (2min), 08-04 (9min), 09-01 (3min), 09-02 (2min)
-- Trend: Phase 9 Documentation in progress
+- Last 5 plans: 08-03 (2min), 08-04 (9min), 09-01 (3min), 09-02 (2min), 09-04 (1min)
+- Trend: Phase 9 Documentation near completion
 
 *Updated after each plan completion*
 
@@ -168,6 +168,8 @@ Recent decisions affecting current work:
 - [09-02]: Each onboarding step includes explicit verification command or expected output
 - [09-02]: Deep dives link OUT to playbook docs, not embedded
 - [09-02]: CONTRIBUTING.md distinguishes new vs returning contributors
+- [09-04]: DoD embedded in PR template, not just linked - ensures visibility
+- [09-04]: Feature template includes Out of Scope section - prevents scope creep
 
 ### Research Flags
 
@@ -184,8 +186,8 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-08
-Stopped at: Completed 09-02-PLAN.md (Developer Onboarding)
+Stopped at: Completed 09-04-PLAN.md (DoD Workflow Integration)
 Resume file: None
 
 ---
-*Next step: Continue Phase 9 Documentation (09-03, 09-04)*
+*Next step: Complete Phase 9 (09-03 remaining), then PROJECT COMPLETE*
