@@ -1,0 +1,99 @@
+# Subscription/Payment Flow - P0 Journey
+# P0 Journey: Payment/Subscription
+#
+# This is a skeleton flow for framework evaluation.
+# TODO: Map placeholder testIDs to actual app element IDs.
+#
+# Prerequisites: User must be logged in (uses runFlow for login)
+#
+# Note: This flow tests up to payment form verification.
+# Actual payment submission should use mock/test payment methods.
+#
+# Usage:
+#   maestro test .maestro/flows/payment/subscription-flow.yaml
+
+appId: com.aljazeera.ump
+name: Subscription Flow - P0 Journey
+tags:
+  - smoke
+  - payment
+  - p0
+
+---
+# Reuse login flow to ensure authenticated state
+- runFlow: ../auth/login-flow.yaml
+
+# Navigate to subscription/premium section
+# TODO: Update text to match actual navigation
+- tapOn:
+    text: "Subscribe"
+    label: "Navigate to subscription section"
+    optional: true
+
+# Alternative navigation via settings/profile
+# TODO: Uncomment if subscription is accessed via profile
+# - tapOn:
+#     text: "Profile"
+# - tapOn:
+#     text: "Subscription"
+
+# Wait for subscription plans to load
+- assertVisible:
+    id: "subscription_plans"
+    timeout: 10000
+    label: "Wait for subscription plans to load"
+
+# Verify subscription options are displayed
+# TODO: Update text to match actual plan names
+- assertVisible:
+    text: "Premium"
+    label: "Verify premium plan option visible"
+
+# Select a subscription plan
+# TODO: Replace 'plan_monthly' with actual testID
+- tapOn:
+    id: "plan_monthly"
+    label: "Select monthly subscription plan"
+
+# Verify payment form appears
+# TODO: Replace 'payment_form' with actual testID
+- assertVisible:
+    id: "payment_form"
+    timeout: 10000
+    label: "Verify payment form loaded"
+
+# Verify required payment fields are present
+# TODO: Update testIDs to match actual payment form fields
+- assertVisible:
+    id: "card_number_input"
+    label: "Verify card number field"
+
+- assertVisible:
+    id: "card_expiry_input"
+    label: "Verify card expiry field"
+
+- assertVisible:
+    id: "card_cvv_input"
+    label: "Verify card CVV field"
+
+# Verify submit/pay button is present
+# TODO: Update text to match actual button text
+- assertVisible:
+    text: "Pay Now"
+    label: "Verify Pay Now button"
+
+# Capture screenshot for visual verification
+- takeScreenshot: payment-form-ready
+
+# NOTE: Do not actually submit payment in skeleton flow
+# For real testing, use test card numbers from payment provider
+# Example for Stripe test mode: 4242 4242 4242 4242
+
+# Optional: Test payment form validation
+# - inputText:
+#     id: "card_number_input"
+#     text: "invalid"
+# - tapOn:
+#     text: "Pay Now"
+# - assertVisible:
+#     text: "Invalid card number"

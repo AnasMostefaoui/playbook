@@ -1,0 +1,77 @@
+# Login Flow - Happy Path
+# P0 Journey: Authentication
+#
+# This is a skeleton flow for framework evaluation.
+# TODO: Map placeholder testIDs to actual app element IDs.
+#
+# Usage:
+#   maestro test .maestro/flows/auth/login-flow.yaml
+#   maestro test --include-tags smoke .maestro/flows/
+
+appId: com.aljazeera.ump
+name: Login Flow - Happy Path
+tags:
+  - smoke
+  - auth
+  - p0
+
+env:
+  # Test credentials - override with actual test user
+  TEST_USER: ${TEST_USER:-test@example.com}
+  TEST_PASS: ${TEST_PASS:-testpass123}
+
+---
+# Launch app with clean state for reliable testing
+- launchApp:
+    clearState: true
+
+# Verify app launched to welcome/login screen
+# TODO: Update text to match actual welcome screen
+- assertVisible:
+    text: "Welcome"
+    label: "Welcome screen loaded"
+
+# Navigate to sign in form
+# TODO: Update text to match actual button text
+- tapOn:
+    text: "Sign In"
+    label: "Tap sign in button"
+
+# Enter email/username
+# TODO: Replace 'email_input' with actual testID
+- tapOn:
+    id: "email_input"
+    label: "Focus email field"
+
+- inputText:
+    text: ${TEST_USER}
+    label: "Enter test email"
+
+# Enter password
+# TODO: Replace 'password_input' with actual testID
+- tapOn:
+    id: "password_input"
+    label: "Focus password field"
+
+- inputText:
+    text: ${TEST_PASS}
+    label: "Enter test password"
+
+# Submit login form
+# TODO: Update text to match actual button text
+- tapOn:
+    text: "Login"
+    label: "Submit login form"
+
+# Verify successful login by checking dashboard visibility
+# TODO: Update to match actual dashboard indicator
+- assertVisible:
+    text: "Dashboard"
+    enabled: true
+    label: "Verify dashboard is visible (login successful)"
+
+# Capture screenshot for visual verification
+- takeScreenshot: login-success-state
+
+# Optional: Verify user is logged in by checking for user-specific element
+# TODO: Add check for user profile icon or username display

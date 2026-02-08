@@ -1,0 +1,24 @@
+# Maestro Configuration
+# https://maestro.mobile.dev/
+
+# TODO: Replace with actual app ID from bundle identifier
+appId: com.aljazeera.ump
+
+# Default flow directory
+flows: ./flows
+
+# Environment variables (can be overridden in CI)
+env:
+  # Test user credentials - override in CI with secrets
+  TEST_USER: ${TEST_USER:-test@example.com}
+  TEST_PASS: ${TEST_PASS:-testpass123}
+
+# Default timeout for assertions (ms)
+timeout: 30000
+
+# Output directory for screenshots and recordings
+outputDir: ./artifacts
+
+# Tags for filtering tests
+# Usage: maestro test --include-tags smoke
+# Available tags: smoke, auth, video, payment, p0, p1, regression

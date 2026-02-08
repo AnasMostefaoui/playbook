@@ -1,0 +1,84 @@
+# Video Playback Flow - P0 Journey
+# P0 Journey: Video Playback (core feature)
+#
+# This is a skeleton flow for framework evaluation.
+# TODO: Map placeholder testIDs to actual app element IDs.
+#
+# Prerequisites: User must be logged in (uses runFlow for login)
+#
+# Usage:
+#   maestro test .maestro/flows/video/playback-flow.yaml
+
+appId: com.aljazeera.ump
+name: Video Playback - P0 Journey
+tags:
+  - smoke
+  - video
+  - p0
+
+---
+# Reuse login flow to ensure authenticated state
+# This demonstrates flow composition in Maestro
+- runFlow: ../auth/login-flow.yaml
+
+# Navigate to video content
+# TODO: Update text to match actual navigation
+- tapOn:
+    text: "Browse"
+    label: "Navigate to browse/content section"
+
+# Wait for content to load
+- assertVisible:
+    id: "content_list"
+    timeout: 10000
+    label: "Wait for content list to load"
+
+# Select first video thumbnail
+# TODO: Replace 'video_thumbnail_0' with actual testID pattern
+- tapOn:
+    id: "video_thumbnail_0"
+    label: "Tap first video thumbnail"
+
+# Verify video player is visible
+# TODO: Replace 'video_player' with actual testID
+- assertVisible:
+    id: "video_player"
+    timeout: 15000
+    label: "Verify video player loaded"
+
+# Wait for any loading animations to complete
+- waitForAnimationToEnd
+
+# Verify playback indicator
+# TODO: Update text to match actual playing indicator
+- assertVisible:
+    text: "Now Playing"
+    label: "Verify Now Playing indicator"
+
+# Tap play button if video doesn't autoplay
+# TODO: Replace 'play_button' with actual testID
+- tapOn:
+    id: "play_button"
+    label: "Tap play button"
+    optional: true  # May not be needed if autoplay is enabled
+
+# Wait for playback to start
+- wait: 3000
+
+# Verify no error state
+- assertNotVisible:
+    text: "Error"
+    label: "Verify no playback error"
+
+# Verify video is actually playing (check for pause button or progress)
+# TODO: Replace with actual playing state indicator
+- assertVisible:
+    id: "pause_button"
+    optional: true
+    label: "Verify pause button visible (video playing)"
+
+# Capture screenshot for visual verification
+- takeScreenshot: video-playing-state
+
+# Optional: Verify video controls are accessible
+# TODO: Add checks for video progress bar, volume, fullscreen
