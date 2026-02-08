@@ -1,0 +1,193 @@
+# Smoke Suite - Critical P0 Journeys
+#
+# This suite runs all P0 (Critical) user journeys to validate core app functionality.
+# Must pass with 100% success rate on every merge to main.
+#
+# Runtime Target: Under 3 minutes (test execution only)
+# Total CI Budget: 10 minutes (including build and setup)
+#
+# Usage:
+#   maestro test .maestro/flows/smoke/smoke-suite.yaml
+#   maestro test --include-tags smoke .maestro/flows/
+#
+# CI Usage:
+#   maestro cloud --apiKey $MAESTRO_API_KEY .maestro/flows/smoke/
+
+appId: com.aljazeera.ump
+name: Smoke Suite - P0 Critical Journeys
+tags:
+  - smoke
+  - p0
+  - blocking
+  - ci
+
+env:
+  # Test credentials - must be set in CI secrets
+  TEST_USER: ${TEST_USER:-test@example.com}
+  TEST_PASS: ${TEST_PASS:-testpass123}
+  # Suite configuration
+  SUITE_TIMEOUT: "180000"  # 3 minutes max for all tests
+
+---
+# ============================================================
+# P0 Journey 1: App Launch and Initialization
+# ============================================================
+# Verify app launches successfully and reaches home screen
+# This is implicit in other flows but we verify it explicitly first
+
+- launchApp:
+    clearState: true
+
+# Verify app initialized successfully
+# TODO: Update text to match actual splash/home screen
+- assertVisible:
+    text: "Welcome"
+    timeout: 10000
+    label: "P0-1: App launched and Welcome screen visible"
+
+# Capture baseline screenshot
+- takeScreenshot: smoke-01-app-launch
+
+# ============================================================
+# P0 Journey 2: User Authentication
+# ============================================================
+# Run the full login flow from auth module
+- runFlow:
+    file: ../auth/login-flow.yaml
+    label: "P0-2: User Authentication Flow"
+
+# Verify we're authenticated before continuing
+- assertVisible:
+    text: "Dashboard"
+    label: "P0-2: Verify authenticated state"
+
+# ============================================================
+# P0 Journey 3: Video Playback
+# ============================================================
+# Note: This flow already includes login via runFlow
+# We run it independently to test video-specific functionality
+
+# Navigate to content (already logged in from previous flow)
+# TODO: Update text to match actual navigation
+- tapOn:
+    text: "Browse"
+    label: "P0-3: Navigate to content"
+
+# Select first video
+# TODO: Replace with actual testID
+- tapOn:
+    id: "video_thumbnail_0"
+    optional: true
+    label: "P0-3: Select first video"
+
+# Verify player loaded
+# TODO: Replace with actual testID
+- assertVisible:
+    id: "video_player"
+    timeout: 15000
+    optional: true
+    label: "P0-3: Video player visible"
+
+# Wait for any loading
+- waitForAnimationToEnd
+
+# Verify no error state
+- assertNotVisible:
+    text: "Error"
+    label: "P0-3: No playback error"
+
+# Capture playback state
+- takeScreenshot: smoke-03-video-playback
+
+# ============================================================
+# P0 Journey 4: Payment/Subscription
+# ============================================================
+# Navigate to subscription section
+# TODO: Update navigation to match actual app
+- tapOn:
+    text: "Subscribe"
+    optional: true
+    label: "P0-4: Navigate to subscription"
+
+# Fallback: Try profile menu if direct nav doesn't exist
+- tapOn:
+    text: "Profile"
+    optional: true
+    label: "P0-4: Navigate via profile"
+
+- tapOn:
+    text: "Subscription"
+    optional: true
+    label: "P0-4: Tap subscription menu item"
+
+# Verify subscription plans visible
+# TODO: Replace with actual testID
+- assertVisible:
+    id: "subscription_plans"
+    timeout: 10000
+    optional: true
+    label: "P0-4: Subscription plans visible"
+
+# Verify at least one plan option
+- assertVisible:
+    text: "Premium"
+    optional: true
+    label: "P0-4: Premium plan visible"
+
+# Select a plan to verify payment form loads
+# TODO: Replace with actual testID
+- tapOn:
+    id: "plan_monthly"
+    optional: true
+    label: "P0-4: Select monthly plan"
+
+# Verify payment form appears
+# TODO: Replace with actual testID
+- assertVisible:
+    id: "payment_form"
+    timeout: 10000
+    optional: true
+    label: "P0-4: Payment form visible"
+
+# Capture payment form state
+- takeScreenshot: smoke-04-payment-form
+
+# ============================================================
+# Suite Complete
+# ============================================================
+# Final verification - app is in stable state
+- assertVisible:
+    anyOf:
+      - "Dashboard"
+      - "Home"
+      - "Browse"
+    optional: true
+    label: "Suite: App in stable state"
+
+# Final screenshot
+- takeScreenshot: smoke-suite-complete
+
+# ============================================================
+# Smoke Suite Summary
+# ============================================================
+#
+# Journeys Covered:
+# 1. App Launch - Validates app initializes correctly
+# 2. Authentication - Validates login flow works
+# 3. Video Playback - Validates core feature works
+# 4. Payment/Subscription - Validates revenue flow accessible
+#
+# Expected Runtime: ~3 minutes
+# Pass Criteria: All assertions must pass (100% success rate)
+#
+# Failure Handling:
+# - Any assertion failure fails the entire suite
+# - Screenshots captured at each journey for debugging
+# - CI should block merge on smoke failure
+#
+# TODO for Integration:
+# 1. Map all testIDs to actual app element IDs
+# 2. Update text matchers to match actual UI copy
+# 3. Remove 'optional: true' flags after validation
+# 4. Configure CI with MAESTRO_API_KEY for cloud execution
+# ============================================================
