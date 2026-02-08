@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-05)
 
 **Core value:** Ship small, ship often, ship with confidence — every change that's ready should be releasable without breaking anything else.
-**Current focus:** Phase 8 Architecture - In progress
+**Current focus:** Phase 9 Documentation - In progress
 
 ## Current Position
 
-Phase: 8 of 9 (Architecture)
-Plan: 4 of 4 in current phase
-Status: Phase complete
-Last activity: 2026-02-08 — Completed 08-04-PLAN.md (Refactoring Roadmap)
+Phase: 9 of 9 (Documentation)
+Plan: 2 of 4 in current phase
+Status: In progress
+Last activity: 2026-02-08 — Completed 09-02-PLAN.md (Developer Onboarding)
 
-Progress: [███████████████████████░] 95% (37/39 plans complete)
+Progress: [████████████████████████] 97% (39/41 plans complete)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 37
-- Average duration: 4.5min
-- Total execution time: 166min
+- Total plans completed: 39
+- Average duration: 4.4min
+- Total execution time: 171min
 
 **By Phase:**
 
@@ -35,10 +35,11 @@ Progress: [███████████████████████
 | 06-test-automation | 5/5 | 18min | 3.6min |
 | 07-ota-integration | 7/7 | 15min | 2.1min |
 | 08-architecture | 4/4 | 15min | 3.75min |
+| 09-documentation | 2/4 | 5min | 2.5min |
 
 **Recent Trend:**
-- Last 5 plans: 07-07 (3min), 08-01 (2min), 08-02 (2min), 08-03 (2min), 08-04 (9min)
-- Trend: Phase 8 Architecture complete
+- Last 5 plans: 08-02 (2min), 08-03 (2min), 08-04 (9min), 09-01 (3min), 09-02 (2min)
+- Trend: Phase 9 Documentation in progress
 
 *Updated after each plan completion*
 
@@ -163,6 +164,10 @@ Recent decisions affecting current work:
 - [08-04]: Small focused refactoring over big-bang rewrites (5-15 files max)
 - [08-04]: P1-P4 prioritization: Critical (2 sprints), High (quarter), Medium (opportunistic), Low (defer)
 - [08-04]: Every refactoring ticket linked to hotspot analysis for business justification
+- [09-02]: 55-minute total time target for environment setup
+- [09-02]: Each onboarding step includes explicit verification command or expected output
+- [09-02]: Deep dives link OUT to playbook docs, not embedded
+- [09-02]: CONTRIBUTING.md distinguishes new vs returning contributors
 
 ### Research Flags
 
@@ -179,8 +184,8 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-08
-Stopped at: Completed 08-04-PLAN.md (Refactoring Roadmap)
+Stopped at: Completed 09-02-PLAN.md (Developer Onboarding)
 Resume file: None
 
 ---
-*Next step: Begin Phase 9 Documentation*
+*Next step: Continue Phase 9 Documentation (09-03, 09-04)*
