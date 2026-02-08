@@ -1,0 +1,222 @@
+# Sauce Labs Device Configuration
+# This configuration defines the device matrix for E2E testing
+# See: playbook/test-automation/device-matrix.md for tier definitions
+#
+# Setup:
+#   1. Set SAUCE_USERNAME and SAUCE_ACCESS_KEY environment variables
+#   2. Update device names based on your analytics data
+#   3. Configure app path for your build artifacts
+#
+# Documentation: https://docs.saucelabs.com/mobile-apps/automated-testing/appium/
+
+apiVersion: v1
+kind: config
+
+# Sauce Labs account configuration
+sauce:
+  region: us-west-1  # or eu-central-1 for EU data center
+  concurrency: 3     # Parallel test sessions (adjust based on plan)
+
+# Application under test
+app:
+  ios:
+    path: artifacts/app-release.ipa        # Update with actual path
+    bundleId: com.example.app              # Update with actual bundle ID
+  android:
+    path: artifacts/app-release.apk        # Update with actual path
+    package: com.example.app               # Update with actual package name
+
+# Test artifacts configuration
+artifacts:
+  download:
+    when: always
+    match:
+      - "junit.xml"
+      - "*.png"         # Screenshots
+      - "*.mp4"         # Video recordings
+    directory: ./test-results
+
+# Retry configuration for flaky tests
+retries:
+  runMode: 1           # Retry failed tests once
+
+# Device suites matching tiered coverage strategy
+suites:
+  # ============================================
+  # TIER 1: Smoke Suite (10-minute cap)
+  # Run on: Every PR, every merge to main
+  # ============================================
+  - name: smoke
+    timeout: 10m
+    devices:
+      # iOS - Latest flagship
+      - name: "iPhone 15 Pro"
+        platformName: iOS
+        platformVersion: "18"
+        automationName: XCUITest
+        appiumVersion: "2.0.0"
+        deviceOrientation: portrait
+
+      # Android - Top flagship
+      - name: "Samsung Galaxy S24"
+        platformName: Android
+        platformVersion: "14"
+        automationName: UiAutomator2
+        appiumVersion: "2.0.0"
+        deviceOrientation: portrait
+
+      # Android - Popular mid-range
+      - name: "Samsung Galaxy A54"
+        platformName: Android
+        platformVersion: "14"
+        automationName: UiAutomator2
+        appiumVersion: "2.0.0"
+        deviceOrientation: portrait
+
+  # ============================================
+  # TIER 2: Nightly Regression
+  # Run on: Nightly CI job (2 AM)
+  # Includes all Tier 1 devices plus additional coverage
+  # ============================================
+  - name: nightly
+    timeout: 30m
+    devices:
+      # Tier 1 devices (repeated for completeness)
+      - name: "iPhone 15 Pro"
+        platformName: iOS
+        platformVersion: "18"
+        automationName: XCUITest
+
+      - name: "Samsung Galaxy S24"
+        platformName: Android
+        platformVersion: "14"
+        automationName: UiAutomator2
+
+      - name: "Samsung Galaxy A54"
+        platformName: Android
+        platformVersion: "14"
+        automationName: UiAutomator2
+
+      # Tier 2 additional devices
+      - name: "iPhone 13"
+        platformName: iOS
+        platformVersion: "17"
+        automationName: XCUITest
+        appiumVersion: "2.0.0"
+
+      - name: "iPhone SE (3rd generation)"
+        platformName: iOS
+        platformVersion: "18"
+        automationName: XCUITest
+        appiumVersion: "2.0.0"
+
+      - name: "Google Pixel 8"
+        platformName: Android
+        platformVersion: "15"
+        automationName: UiAutomator2
+        appiumVersion: "2.0.0"
+
+      - name: "Samsung Galaxy A14"
+        platformName: Android
+        platformVersion: "13"
+        automationName: UiAutomator2
+        appiumVersion: "2.0.0"
+
+      - name: "OnePlus 12"
+        platformName: Android
+        platformVersion: "14"
+        automationName: UiAutomator2
+        appiumVersion: "2.0.0"
+
+  # ============================================
+  # TIER 3: Pre-Release Full Matrix
+  # Run on: Before app store submission
+  # Includes Tier 1 + Tier 2 + backward compatibility + form factors
+  # ============================================
+  - name: release
+    timeout: 60m
+    devices:
+      # All Tier 2 devices (includes Tier 1)
+      - name: "iPhone 15 Pro"
+        platformName: iOS
+        platformVersion: "18"
+        automationName: XCUITest
+
+      - name: "Samsung Galaxy S24"
+        platformName: Android
+        platformVersion: "14"
+        automationName: UiAutomator2
+
+      - name: "Samsung Galaxy A54"
+        platformName: Android
+        platformVersion: "14"
+        automationName: UiAutomator2
+
+      - name: "iPhone 13"
+        platformName: iOS
+        platformVersion: "17"
+        automationName: XCUITest
+
+      - name: "iPhone SE (3rd generation)"
+        platformName: iOS
+        platformVersion: "18"
+        automationName: XCUITest
+
+      - name: "Google Pixel 8"
+        platformName: Android
+        platformVersion: "15"
+        automationName: UiAutomator2
+
+      - name: "Samsung Galaxy A14"
+        platformName: Android
+        platformVersion: "13"
+        automationName: UiAutomator2
+
+      - name: "OnePlus 12"
+        platformName: Android
+        platformVersion: "14"
+        automationName: UiAutomator2
+
+      # Backward compatibility
+      - name: "iPhone X"
+        platformName: iOS
+        platformVersion: "16"           # Oldest supported iOS
+        automationName: XCUITest
+        appiumVersion: "2.0.0"
+
+      - name: "Samsung Galaxy A12"
+        platformName: Android
+        platformVersion: "11"           # Oldest supported Android
+        automationName: UiAutomator2
+        appiumVersion: "2.0.0"
+
+      # Tablets
+      - name: "iPad Air (5th generation)"
+        platformName: iOS
+        platformVersion: "18"
+        automationName: XCUITest
+        appiumVersion: "2.0.0"
+        deviceOrientation: landscape
+
+      - name: "Samsung Galaxy Tab S9"
+        platformName: Android
+        platformVersion: "14"
+        automationName: UiAutomator2
+        appiumVersion: "2.0.0"
+        deviceOrientation: landscape
+
+# CI/CD Integration
+# GitHub Actions example:
+#   - name: Run Smoke Tests
+#     run: saucectl run --suite smoke
+#
+# Nightly workflow example:
+#   - name: Run Nightly Regression
+#     run: saucectl run --suite nightly
+#     if: github.event_name == 'schedule'
+
+# Updating this configuration:
+# 1. Review device analytics quarterly
+# 2. Update devices based on playbook/test-automation/device-matrix.md
+# 3. Test configuration locally: saucectl configure --dry-run
+# 4. Verify devices are available: https://app.saucelabs.com/live/web-testing
