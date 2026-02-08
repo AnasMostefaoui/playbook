@@ -10,18 +10,18 @@ See: .planning/PROJECT.md (updated 2026-02-05)
 ## Current Position
 
 Phase: 8 of 9 (Architecture)
-Plan: 2 of 4 in current phase
-Status: In progress
-Last activity: 2026-02-08 — Completed 08-02-PLAN.md (Coupling Hotspot Analysis)
+Plan: 4 of 4 in current phase
+Status: Phase complete
+Last activity: 2026-02-08 — Completed 08-04-PLAN.md (Refactoring Roadmap)
 
-Progress: [██████████████████████░] 90% (35/39 plans complete)
+Progress: [███████████████████████░] 95% (37/39 plans complete)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 35
-- Average duration: 4.3min
-- Total execution time: 151min
+- Total plans completed: 37
+- Average duration: 4.5min
+- Total execution time: 166min
 
 **By Phase:**
 
@@ -34,11 +34,11 @@ Progress: [██████████████████████░
 | 05-risk-based-qe | 5/5 | 46min | 9.2min |
 | 06-test-automation | 5/5 | 18min | 3.6min |
 | 07-ota-integration | 7/7 | 15min | 2.1min |
-| 08-architecture | 2/4 | 4min | 2min |
+| 08-architecture | 4/4 | 15min | 3.75min |
 
 **Recent Trend:**
-- Last 5 plans: 07-05 (2min), 07-06 (2min), 07-07 (3min), 08-01 (2min), 08-02 (2min)
-- Trend: Phase 8 Architecture in progress
+- Last 5 plans: 07-07 (3min), 08-01 (2min), 08-02 (2min), 08-03 (2min), 08-04 (9min)
+- Trend: Phase 8 Architecture complete
 
 *Updated after each plan completion*
 
@@ -155,6 +155,10 @@ Recent decisions affecting current work:
 - [08-02]: Git log-based change coupling analysis preferred over static analysis for runtime coupling
 - [08-02]: 4 hotspot categories: churn, temporal, cross-feature, co-change pairs
 - [08-02]: Monthly coupling analysis with baseline metrics tracking
+- [08-04]: 20-30% sprint allocation for tech debt (from research)
+- [08-04]: Small focused refactoring over big-bang rewrites (5-15 files max)
+- [08-04]: P1-P4 prioritization: Critical (2 sprints), High (quarter), Medium (opportunistic), Low (defer)
+- [08-04]: Every refactoring ticket linked to hotspot analysis for business justification
 
 ### Research Flags
 
@@ -171,8 +175,8 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-08
-Stopped at: Completed 08-02-PLAN.md (Coupling Hotspot Analysis)
+Stopped at: Completed 08-04-PLAN.md (Refactoring Roadmap)
 Resume file: None
 
 ---
-*Next step: Continue Phase 8 Architecture (08-03: Module Boundaries and ADR Process)*
+*Next step: Begin Phase 9 Documentation*
