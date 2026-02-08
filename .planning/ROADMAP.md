@@ -19,7 +19,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 5: Risk-Based QE** - Smart testing that unblocks the QE bottleneck
 - [x] **Phase 6: Test Automation** - Automated test coverage across all levels
 - [x] **Phase 7: OTA Integration** - JS-only changes ship in hours, not weeks
-- [ ] **Phase 8: Architecture** - Reduce coupling to reduce blast radius
+- [x] **Phase 8: Architecture** - Reduce coupling to reduce blast radius
 - [ ] **Phase 9: Documentation** - Runbooks and guides for sustainable operations
 
 ## Phase Details
@@ -207,7 +207,7 @@ Note: Phases 8 (Architecture) and 9 (Documentation) can run in parallel with lat
 | 5. Risk-Based QE | 5/5 | Complete | 2026-02-08 |
 | 6. Test Automation | 5/5 | Complete | 2026-02-08 |
 | 7. OTA Integration | 7/7 | Complete | 2026-02-08 |
-| 8. Architecture | 0/4 | Not started | - |
+| 8. Architecture | 4/4 | Complete | 2026-02-08 |
 | 9. Documentation | 0/4 | Not started | - |
 
 **Total Plans:** 39
@@ -222,4 +222,5 @@ Note: Phases 8 (Architecture) and 9 (Documentation) can run in parallel with lat
 *Phase 5 complete: 2026-02-08*
 *Phase 6 complete: 2026-02-08*
 *Phase 7 complete: 2026-02-08*
+*Phase 8 complete: 2026-02-08*
 *Depth: Comprehensive (9 phases, 39 plans)*
