@@ -142,6 +142,10 @@ Recent decisions affecting current work:
 - [07-06]: Native Fast Path: 24-48 hours iOS, 4-12 hours Android (expedited review)
 - [07-06]: 1 reviewer sufficient for hotfix PRs (fast-track review)
 - [07-06]: Post-mortem required for all S0 hotfixes
+- [07-07]: One-command ship lane for both platforms (fastlane ship)
+- [07-07]: Match for iOS code signing with Git storage (readonly in CI)
+- [07-07]: 10% default staged rollout for Android production
+- [07-07]: App Store Connect API preferred over Apple ID auth (avoids 2FA)
 
 ### Research Flags
 
@@ -158,8 +162,8 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-08
-Stopped at: Completed 07-04-PLAN.md (Staged Rollouts and Monitoring Gates)
+Stopped at: Completed 07-07-PLAN.md (Fastlane Release Automation) - Phase 7 complete
 Resume file: None
 
 ---
-*Next step: Continue Phase 7 OTA Integration (07-07: Fastlane Release Automation)*
+*Next step: Begin Phase 8 Architecture (08-01: Separation of Concerns Principles)*
