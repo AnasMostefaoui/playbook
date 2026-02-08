@@ -4,11 +4,14 @@ Guidelines for contributing to this project.
 
 ## Quick Start
 
-1. Clone the repository
-2. Create a branch following naming conventions below
-3. Make changes in small, focused commits
-4. Open a PR when ready for review
-5. Address feedback and merge within 2 days
+**New to the project?** Follow the [Developer Onboarding Guide](docs/runbooks/onboarding-guide.md) for step-by-step setup (under 1 hour).
+
+**Already set up?** Quick reference:
+
+1. Create a branch following naming conventions below
+2. Make changes in small, focused commits
+3. Open a PR when ready for review
+4. Address feedback and merge within 2 days
 
 ## Branch Naming
 
