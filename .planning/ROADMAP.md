@@ -175,21 +175,22 @@ Plans:
 
 ### Phase 9: Documentation
 **Goal**: Process knowledge is captured in runbooks for sustainable operations
-**Depends on**: Phases 1-7 (documents the processes established)
+**Depends on**: Phases 1-8 (documents the processes established)
 **Requirements**: DOC-01, DOC-02, DOC-03, DOC-04, DOC-05
+**Research**: Complete (09-RESEARCH.md) - Thin runbooks linking to existing playbook content
 **Success Criteria** (what must be TRUE):
   1. Release runbook exists (how to release, hotfix, rollback step by step)
   2. New developer builds and runs app in under 1 hour
   3. QE test strategy document covers levels, risk matrix, coverage goals
   4. Standup format is redesigned for trunk-based flow
   5. Definition of Done is documented and referenced in ticket process
-**Plans**: TBD
+**Plans**: 4 plans in 1 wave
 
 Plans:
-- [ ] 09-01: Release runbook
-- [ ] 09-02: Developer onboarding guide
-- [ ] 09-03: QE test strategy and standup redesign
-- [ ] 09-04: Definition of Done documentation
+- [ ] 09-01-PLAN.md — Release runbook (standard release, hotfix, rollback)
+- [ ] 09-02-PLAN.md — Developer onboarding guide (< 1 hour setup)
+- [ ] 09-03-PLAN.md — QE test strategy and standup format redesign
+- [ ] 09-04-PLAN.md — Definition of Done integration into templates
 
 ## Progress
 
@@ -210,7 +211,7 @@ Note: Phases 8 (Architecture) and 9 (Documentation) can run in parallel with lat
 | 8. Architecture | 4/4 | Complete | 2026-02-08 |
 | 9. Documentation | 0/4 | Not started | - |
 
-**Total Plans:** 39
+**Total Plans:** 43
 **Coverage:** 57/57 requirements mapped
 
 ---
