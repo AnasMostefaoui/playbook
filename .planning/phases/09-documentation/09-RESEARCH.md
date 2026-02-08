@@ -1,16 +1,31 @@
 # Phase 9: Documentation - Research
 
 **Researched:** 2026-02-08
-**Domain:** Operational Documentation / Runbooks
+**Domain:** Technical Documentation / Runbooks / Onboarding
 **Confidence:** HIGH
 
 ## Summary
 
-Phase 9 creates operational runbooks that cross-cut the processes established in Phases 1-8. The playbook already contains extensive conceptual documentation (what is X, why X matters). Phase 9 synthesizes these into actionable "how to do X" runbooks for day-to-day operations.
+Phase 9 consolidates the processes built in Phases 1-8 into operational documentation that enables sustainable team operations. Unlike the playbook documentation created in prior phases (which explains "what is X"), Phase 9 creates runbooks (step-by-step "how to do X") and synthesizes cross-cutting concerns into reference documents.
 
-Key insight: This phase is primarily a **consolidation and synthesis** task, not new documentation creation. The content exists across 48 playbook documents - Phase 9 creates executable runbooks that reference and cross-link this content. The challenge is organization and usability, not content discovery.
+The key insight is that excellent documentation already exists across the playbook. Phase 9 is primarily a **synthesis and accessibility task**, not a net-new content creation task. The work is about:
+1. Creating quick-reference runbooks that cross-cut existing documentation
+2. Building an onboarding path through existing materials
+3. Synthesizing QE documentation into a single strategy document
+4. Redesigning the standup format for trunk-based flow
+5. Integrating Definition of Done into the ticket workflow
 
-**Primary recommendation:** Create four runbook documents that consolidate existing content into step-by-step operational guides, plus update existing Definition of Done and standup documentation to reference the new operational context.
+**Primary recommendation:** Create thin runbook documents that link to existing detailed playbook docs, add a docs/runbooks/ directory for operational procedures, and design the onboarding guide as a curated path through existing content.
+
+## Runbooks vs Playbooks: Key Distinction
+
+| Aspect | Playbook (exists) | Runbook (Phase 9 creates) |
+|--------|-------------------|---------------------------|
+| Purpose | Explains concepts | Executes tasks |
+| Audience | Anyone learning | Person doing the task now |
+| Format | Narrative, explanatory | Checklist, step-by-step |
+| Example | "How trunk-based development works" | "Release checklist for this week" |
+| Length | Comprehensive | Minimal, action-focused |
 
 ## Requirements Analysis
 
@@ -426,3 +441,45 @@ playbook/
 
 **Research date:** 2026-02-08
 **Valid until:** 2026-03-08 (30 days - stable documentation patterns)
+
+---
+
+## Implementation Notes for Planner
+
+### What Already Exists (DO NOT RECREATE)
+
+1. **Hotfix procedures:** Comprehensive in `playbook/ota-integration/hotfix-fast-path.md` (328 lines)
+2. **Rollback procedures:** Comprehensive in `playbook/ota-integration/rollback-procedure.md` (350 lines)
+3. **Release automation:** Comprehensive in `playbook/ota-integration/release-automation-guide.md` (299 lines)
+4. **Staged rollout:** Comprehensive in `playbook/ota-integration/staged-rollout.md` (341 lines)
+5. **Definition of Done:** Exists at `playbook/developer-workflow/definition-of-done.md` (69 lines)
+6. **Test levels and ownership:** Exists at `playbook/quality-engineering/test-levels.md` (477 lines)
+7. **Risk-based testing:** Exists at `playbook/quality-engineering/risk-based-testing.md` (437 lines)
+8. **Release captain duties:** Exists at `playbook/trunk-based-development/release-train.md` (244 lines)
+9. **QE quick reference:** Exists at `playbook/quality-engineering/qe-quick-reference.md` (51 lines)
+
+### What Phase 9 Creates (NEW)
+
+1. **Release runbook:** Thin document with quick-reference commands and checklists, linking to detailed docs
+2. **Onboarding guide:** Curated path through existing docs with time estimates and checkpoints
+3. **QE test strategy:** Executive summary synthesizing Phase 5-6 docs
+4. **Standup format:** New document for trunk-based standup approach
+5. **DoD integration:** Update issue/PR templates to embed DoD
+
+### Success Criteria Mapping
+
+| Requirement | Deliverable | Validation |
+|-------------|-------------|------------|
+| DOC-01 | `docs/runbooks/release-runbook.md` | Covers release, hotfix, rollback steps |
+| DOC-02 | `docs/runbooks/onboarding-guide.md` | New dev builds app in <1 hour |
+| DOC-03 | `docs/architecture/qe-test-strategy.md` | Covers levels, risk matrix, coverage goals |
+| DOC-04 | `playbook/team-process/standup-format.md` | Designed for trunk-based flow |
+| DOC-05 | `.github/ISSUE_TEMPLATE/` updates | DoD visible in ticket workflow |
+
+### Key Design Principles
+
+1. **Runbooks are thin:** Link to playbook docs, don't duplicate content
+2. **Checklists over prose:** Runbooks use checkboxes, not paragraphs
+3. **Verification at each step:** Every action has a way to confirm success
+4. **Time-boxed onboarding:** Each step has expected duration
+5. **DoD in workflow:** Embedded where work happens, not in separate doc
