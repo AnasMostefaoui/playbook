@@ -1,0 +1,132 @@
+# .github/workflows/pr-classify.yml
+name: PR Classification
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [main]
+
+permissions:
+  pull-requests: write
+  contents: read
+
+jobs:
+  classify:
+    name: Classify PR Changes
+    runs-on: ubuntu-latest
+    outputs:
+      native_changes: ${{ steps.filter.outputs.native }}
+      js_only: ${{ steps.filter.outputs.js }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Detect change types
+        uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            native:
+              - 'ios/**'
+              - 'android/**'
+              - 'Podfile'
+              - 'Podfile.lock'
+              - '*.podspec'
+              - 'Gemfile'
+              - 'Gemfile.lock'
+              - '**/build.gradle'
+              - '**/settings.gradle'
+              - 'gradle.properties'
+              - 'proguard-rules.pro'
+              - '*.xcconfig'
+            dependencies:
+              - 'package.json'
+              - 'package-lock.json'
+              - 'yarn.lock'
+            js:
+              - 'src/**'
+              - 'assets/**'
+              - '!src/**/*.native.*'
+
+      - name: Apply classification labels
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const hasNative = '${{ steps.filter.outputs.native }}' === 'true';
+            const hasDeps = '${{ steps.filter.outputs.dependencies }}' === 'true';
+
+            // Dependency changes are considered native (may include native modules)
+            const isNativeChange = hasNative || hasDeps;
+            const label = isNativeChange ? 'native-change' : 'js-only';
+
+            // Get existing labels
+            const existingLabels = context.payload.pull_request.labels.map(l => l.name);
+
+            // Remove opposite label if exists
+            const toRemove = isNativeChange ? 'js-only' : 'native-change';
+            if (existingLabels.includes(toRemove)) {
+              await github.rest.issues.removeLabel({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                name: toRemove
+              });
+            }
+
+            // Add classification label
+            if (!existingLabels.includes(label)) {
+              await github.rest.issues.addLabels({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                labels: [label]
+              });
+            }
+
+            // Add summary comment for clarity
+            const summary = isNativeChange
+              ? '**Native changes detected** - This PR requires a store release. OTA deployment is not available.'
+              : '**JS-only changes detected** - This PR can be deployed via OTA after merge.';
+
+            // Check for existing classification comment
+            const comments = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number
+            });
+
+            const existingComment = comments.data.find(c =>
+              c.user.type === 'Bot' && c.body.includes('changes detected')
+            );
+
+            if (existingComment) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: existingComment.id,
+                body: summary
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body: summary
+              });
+            }
+
+      - name: Output classification
+        env:
+          NATIVE_CHANGES: ${{ steps.filter.outputs.native }}
+          DEPENDENCY_CHANGES: ${{ steps.filter.outputs.dependencies }}
+          JS_CHANGES: ${{ steps.filter.outputs.js }}
+        run: |
+          echo "Native changes: $NATIVE_CHANGES"
+          echo "Dependency changes: $DEPENDENCY_CHANGES"
+          echo "JS changes: $JS_CHANGES"
+          if [ "$NATIVE_CHANGES" = "true" ] || [ "$DEPENDENCY_CHANGES" = "true" ]; then
+            echo "Classification: NATIVE (requires store release)"
+          else
+            echo "Classification: JS-ONLY (OTA eligible)"
+          fi
