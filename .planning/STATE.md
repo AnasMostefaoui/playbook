@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-05)
 
 **Core value:** Ship small, ship often, ship with confidence — every change that's ready should be releasable without breaking anything else.
-**Current focus:** Phase 4 Trunk-Based Development - IN PROGRESS
+**Current focus:** Phase 5 Risk-Based QE - IN PROGRESS
 
 ## Current Position
 
-Phase: 4 of 9 (Trunk-Based Development) - IN PROGRESS
-Plan: 4 of 4 in current phase (04-04 pending)
+Phase: 5 of 9 (Risk-Based QE)
+Plan: 1 of 5 in current phase
 Status: In progress
-Last activity: 2026-02-08 — Completed 04-03-PLAN.md (Release Train Schedule)
+Last activity: 2026-02-08 — Completed 05-01-PLAN.md (Risk-Based Testing Methodology)
 
-Progress: [█████████░] 93% (14/15 plans)
+Progress: [███████████░░░░] 75% through Phase 5 planning (15/~20 plans in Phases 1-5)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 14
-- Average duration: 4.3min
-- Total execution time: 60min
+- Total plans completed: 15
+- Average duration: 5.2min
+- Total execution time: 78min
 
 **By Phase:**
 
@@ -31,10 +31,11 @@ Progress: [█████████░] 93% (14/15 plans)
 | 02-ci-pipeline | 4 | 11min | 2.75min |
 | 03-developer-workflow | 3 | 16min | 5.3min |
 | 04-trunk-based-development | 4/4 | 23min | 5.75min |
+| 05-risk-based-qe | 1/5 | 18min | 18min |
 
 **Recent Trend:**
-- Last 5 plans: 03-02 (11min), 04-01 (5min), 04-04 (4min), 04-02 (4min), 04-03 (10min)
-- Trend: Consistent
+- Last 5 plans: 04-01 (5min), 04-04 (4min), 04-02 (4min), 04-03 (10min), 05-01 (18min)
+- Trend: 05-01 longer due to comprehensive methodology documentation
 
 *Updated after each plan completion*
 
@@ -83,6 +84,10 @@ Recent decisions affecting current work:
 - [04-03]: Biweekly cadence with Monday cut, Wednesday submission
 - [04-03]: Shadow period required for new captains before solo
 - [04-03]: 4-8 hours captain time allocation per release
+- [05-01]: Risk matrix with 5 factors: files changed, modules, shared components, journeys, data layer
+- [05-01]: Risk thresholds: Low (1-5 files/1 module), Medium (6-20/2-3), High (20+/4+)
+- [05-01]: Automatic High escalation for core components, auth, payment, schema changes
+- [05-01]: QE time targets: Low 15min, Medium 1-2hr, High 5-8hr
 
 ### Research Flags
 
@@ -101,8 +106,8 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-08
-Stopped at: Completed 04-03-PLAN.md (Release Train Schedule)
+Stopped at: Completed 05-01-PLAN.md
 Resume file: None
 
 ---
-*Next step: Execute 04-04-PLAN.md (Releasable Criteria) to complete Phase 4*
+*Next step: Execute 05-02-PLAN.md (Smoke Test Suite)*
