@@ -147,6 +147,11 @@ Recent decisions affecting current work:
 - [07-07]: Match for iOS code signing with Git storage (readonly in CI)
 - [07-07]: 10% default staged rollout for Android production
 - [07-07]: App Store Connect API preferred over Apple ID auth (avoids 2FA)
+- [08-01]: Feature-based over layer-based organization for React Native codebase
+- [08-01]: Dependency direction: features -> shared -> core -> (no deps)
+- [08-01]: Feature-to-feature imports forbidden, use shared services in core
+- [08-01]: Public API enforcement via index.ts exports only
+- [08-01]: Cross-feature communication via core shared services or events
 - [08-02]: Git log-based change coupling analysis preferred over static analysis for runtime coupling
 - [08-02]: 4 hotspot categories: churn, temporal, cross-feature, co-change pairs
 - [08-02]: Monthly coupling analysis with baseline metrics tracking
