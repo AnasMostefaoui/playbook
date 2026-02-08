@@ -1,0 +1,12 @@
+# ios/fastlane/Matchfile
+# Code signing configuration using Match
+
+git_url ENV["MATCH_GIT_URL"]  # Private repo for certs/profiles
+storage_mode "git"
+
+type "appstore"  # Default type (can be overridden)
+app_identifier ENV["APP_IDENTIFIER"] || "com.company.app"
+team_id ENV["TEAM_ID"]
+
+# For CI environments
+readonly true  # Don't create new certs in CI

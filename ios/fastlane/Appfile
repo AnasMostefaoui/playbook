@@ -1,0 +1,10 @@
+# ios/fastlane/Appfile
+# App identifiers for Fastlane
+
+app_identifier ENV["APP_IDENTIFIER"] || "com.company.app"  # Bundle ID
+apple_id ENV["APPLE_ID"]  # Apple ID email (for personal accounts)
+team_id ENV["TEAM_ID"]  # Developer Portal Team ID
+
+# App Store Connect API (preferred over Apple ID)
+# This avoids 2FA issues in CI
+itc_team_id ENV["ITC_TEAM_ID"]  # App Store Connect Team ID

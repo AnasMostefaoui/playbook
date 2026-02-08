@@ -1,0 +1,113 @@
+# ios/fastlane/Fastfile
+# iOS release automation
+
+default_platform(:ios)
+
+platform :ios do
+  # ----- Setup Lanes -----
+
+  desc "Sync code signing certificates and profiles"
+  lane :sync_certs do
+    match(
+      type: "appstore",
+      readonly: is_ci,
+      force_for_new_devices: !is_ci
+    )
+  end
+
+  # ----- Build Lanes -----
+
+  desc "Build for TestFlight"
+  lane :build_beta do
+    sync_certs
+    increment_build_number(xcodeproj: "App.xcodeproj")
+
+    build_app(
+      scheme: "App",
+      export_method: "app-store",
+      include_bitcode: false,
+      output_directory: "./build",
+      output_name: "App.ipa"
+    )
+  end
+
+  desc "Build for App Store"
+  lane :build_release do
+    sync_certs
+    increment_build_number(xcodeproj: "App.xcodeproj")
+
+    build_app(
+      scheme: "App",
+      export_method: "app-store",
+      include_bitcode: false,
+      output_directory: "./build",
+      output_name: "App.ipa"
+    )
+  end
+
+  # ----- Deploy Lanes -----
+
+  desc "Upload to TestFlight"
+  lane :beta do
+    build_beta
+
+    upload_to_testflight(
+      skip_waiting_for_build_processing: true,
+      distribute_external: false
+    )
+
+    slack_notify("iOS beta uploaded to TestFlight")
+  end
+
+  desc "Submit to App Store for review"
+  lane :release do
+    build_release
+
+    upload_to_app_store(
+      submit_for_review: true,
+      automatic_release: false,
+      force: true,
+      precheck_include_in_app_purchases: false,
+      submission_information: {
+        add_id_info_uses_idfa: false
+      }
+    )
+
+    slack_notify("iOS submitted to App Store for review")
+  end
+
+  # ----- One-Command Ship -----
+
+  desc "Complete release: bump version, build, sign, upload, submit"
+  lane :ship do |options|
+    version_bump = options[:version] || "patch"
+
+    # Bump version
+    increment_version_number(
+      bump_type: version_bump,
+      xcodeproj: "App.xcodeproj"
+    )
+
+    # Build and submit
+    release
+
+    # Tag release
+    version = get_version_number(xcodeproj: "App.xcodeproj")
+    build = get_build_number(xcodeproj: "App.xcodeproj")
+
+    add_git_tag(tag: "ios/v#{version}+#{build}")
+    push_git_tags
+  end
+
+  # ----- Helpers -----
+
+  private_lane :slack_notify do |message|
+    if ENV["SLACK_WEBHOOK"]
+      slack(
+        message: message,
+        slack_url: ENV["SLACK_WEBHOOK"],
+        default_payloads: [:git_branch, :last_git_commit]
+      )
+    end
+  end
+end
