@@ -10,18 +10,18 @@ See: .planning/PROJECT.md (updated 2026-02-05)
 ## Current Position
 
 Phase: 5 of 9 (Risk-Based QE)
-Plan: 1 of 5 in current phase
+Plan: 2 of 5 in current phase
 Status: In progress
-Last activity: 2026-02-08 — Completed 05-01-PLAN.md (Risk-Based Testing Methodology)
+Last activity: 2026-02-08 — Completed 05-04-PLAN.md (Shift-Left Testing)
 
-Progress: [███████████░░░░] 75% through Phase 5 planning (15/~20 plans in Phases 1-5)
+Progress: [████████████░░░] 80% through Phase 5 (16/~20 plans in Phases 1-5)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 15
-- Average duration: 5.2min
-- Total execution time: 78min
+- Total plans completed: 16
+- Average duration: 5.1min
+- Total execution time: 81min
 
 **By Phase:**
 
@@ -31,11 +31,11 @@ Progress: [███████████░░░░] 75% through Phase 5 pl
 | 02-ci-pipeline | 4 | 11min | 2.75min |
 | 03-developer-workflow | 3 | 16min | 5.3min |
 | 04-trunk-based-development | 4/4 | 23min | 5.75min |
-| 05-risk-based-qe | 1/5 | 18min | 18min |
+| 05-risk-based-qe | 2/5 | 21min | 10.5min |
 
 **Recent Trend:**
-- Last 5 plans: 04-01 (5min), 04-04 (4min), 04-02 (4min), 04-03 (10min), 05-01 (18min)
-- Trend: 05-01 longer due to comprehensive methodology documentation
+- Last 5 plans: 04-04 (4min), 04-02 (4min), 04-03 (10min), 05-01 (18min), 05-04 (3min)
+- Trend: Consistent, 05-04 faster (fewer artifacts)
 
 *Updated after each plan completion*
 
@@ -88,6 +88,9 @@ Recent decisions affecting current work:
 - [05-01]: Risk thresholds: Low (1-5 files/1 module), Medium (6-20/2-3), High (20+/4+)
 - [05-01]: Automatic High escalation for core components, auth, payment, schema changes
 - [05-01]: QE time targets: Low 15min, Medium 1-2hr, High 5-8hr
+- [05-04]: 80% global coverage minimum for all new code
+- [05-04]: 90% coverage for critical modules (auth, payments, feature flags)
+- [05-04]: 60% legacy exception requires documented improvement plan
 
 ### Research Flags
 
@@ -106,8 +109,8 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-08
-Stopped at: Completed 05-01-PLAN.md
+Stopped at: Completed 05-04-PLAN.md
 Resume file: None
 
 ---
-*Next step: Execute 05-02-PLAN.md (Smoke Test Suite)*
+*Next step: Continue Phase 5 execution*
