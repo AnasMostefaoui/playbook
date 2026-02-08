@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-05)
 
 **Core value:** Ship small, ship often, ship with confidence — every change that's ready should be releasable without breaking anything else.
-**Current focus:** Phase 7 OTA Integration - In progress
+**Current focus:** Phase 8 Architecture - In progress
 
 ## Current Position
 
-Phase: 7 of 9 (OTA Integration)
-Plan: 7 of 7 in current phase
-Status: Phase complete
-Last activity: 2026-02-08 — Completed 07-07-PLAN.md (Fastlane Release Automation)
+Phase: 8 of 9 (Architecture)
+Plan: 2 of 4 in current phase
+Status: In progress
+Last activity: 2026-02-08 — Completed 08-02-PLAN.md (Coupling Hotspot Analysis)
 
-Progress: [█████████████████████░░] 85% (33/39 plans complete)
+Progress: [██████████████████████░] 90% (35/39 plans complete)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 33
-- Average duration: 4.5min
-- Total execution time: 147min
+- Total plans completed: 35
+- Average duration: 4.3min
+- Total execution time: 151min
 
 **By Phase:**
 
@@ -34,10 +34,11 @@ Progress: [█████████████████████░░
 | 05-risk-based-qe | 5/5 | 46min | 9.2min |
 | 06-test-automation | 5/5 | 18min | 3.6min |
 | 07-ota-integration | 7/7 | 15min | 2.1min |
+| 08-architecture | 2/4 | 4min | 2min |
 
 **Recent Trend:**
-- Last 5 plans: 07-03 (2min), 07-04 (3min), 07-05 (2min), 07-06 (2min), 07-07 (3min)
-- Trend: Phase 7 complete, ready for Phase 8
+- Last 5 plans: 07-05 (2min), 07-06 (2min), 07-07 (3min), 08-01 (2min), 08-02 (2min)
+- Trend: Phase 8 Architecture in progress
 
 *Updated after each plan completion*
 
@@ -146,6 +147,9 @@ Recent decisions affecting current work:
 - [07-07]: Match for iOS code signing with Git storage (readonly in CI)
 - [07-07]: 10% default staged rollout for Android production
 - [07-07]: App Store Connect API preferred over Apple ID auth (avoids 2FA)
+- [08-02]: Git log-based change coupling analysis preferred over static analysis for runtime coupling
+- [08-02]: 4 hotspot categories: churn, temporal, cross-feature, co-change pairs
+- [08-02]: Monthly coupling analysis with baseline metrics tracking
 
 ### Research Flags
 
@@ -162,8 +166,8 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-08
-Stopped at: Completed 07-07-PLAN.md (Fastlane Release Automation) - Phase 7 complete
+Stopped at: Completed 08-02-PLAN.md (Coupling Hotspot Analysis)
 Resume file: None
 
 ---
-*Next step: Begin Phase 8 Architecture (08-01: Separation of Concerns Principles)*
+*Next step: Continue Phase 8 Architecture (08-03: Module Boundaries and ADR Process)*
