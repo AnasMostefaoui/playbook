@@ -155,6 +155,10 @@ Recent decisions affecting current work:
 - [08-02]: Git log-based change coupling analysis preferred over static analysis for runtime coupling
 - [08-02]: 4 hotspot categories: churn, temporal, cross-feature, co-change pairs
 - [08-02]: Monthly coupling analysis with baseline metrics tracking
+- [08-03]: dependency-cruiser for automated boundary enforcement
+- [08-03]: Michael Nygard ADR template format
+- [08-03]: 48-hour comment period for ADR review
+- [08-03]: 3+ modules affected threshold for ADR requirement
 - [08-04]: 20-30% sprint allocation for tech debt (from research)
 - [08-04]: Small focused refactoring over big-bang rewrites (5-15 files max)
 - [08-04]: P1-P4 prioritization: Critical (2 sprints), High (quarter), Medium (opportunistic), Low (defer)
