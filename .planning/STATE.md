@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-05)
 
 **Core value:** Ship small, ship often, ship with confidence — every change that's ready should be releasable without breaking anything else.
-**Current focus:** Phase 5 Risk-Based QE - IN PROGRESS
+**Current focus:** Phase 5 Risk-Based QE - COMPLETE
 
 ## Current Position
 
 Phase: 5 of 9 (Risk-Based QE)
-Plan: 4 of 5 in current phase
-Status: In progress
-Last activity: 2026-02-08 — Completed 05-03-PLAN.md (Bug Triage Framework)
+Plan: 5 of 5 in current phase
+Status: Phase complete
+Last activity: 2026-02-08 — Completed 05-05-PLAN.md (QE Workflow)
 
-Progress: [██████████████░] 90% through Phase 5 (18/~20 plans in Phases 1-5)
+Progress: [███████████████] 100% through Phase 5 (19/~20 plans in Phases 1-5)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 18
-- Average duration: 5.8min
-- Total execution time: 104min
+- Total plans completed: 19
+- Average duration: 5.5min
+- Total execution time: 106min
 
 **By Phase:**
 
@@ -31,11 +31,11 @@ Progress: [██████████████░] 90% through Phase 5 (1
 | 02-ci-pipeline | 4 | 11min | 2.75min |
 | 03-developer-workflow | 3 | 16min | 5.3min |
 | 04-trunk-based-development | 4/4 | 23min | 5.75min |
-| 05-risk-based-qe | 4/5 | 44min | 11min |
+| 05-risk-based-qe | 5/5 | 46min | 9.2min |
 
 **Recent Trend:**
-- Last 5 plans: 04-03 (10min), 05-01 (18min), 05-04 (3min), 05-02 (20min), 05-03 (3min)
-- Trend: Consistent, documentation plans taking longer due to comprehensive content
+- Last 5 plans: 05-01 (18min), 05-04 (3min), 05-02 (20min), 05-03 (3min), 05-05 (2min)
+- Trend: Consistent, Phase 5 complete
 
 *Updated after each plan completion*
 
@@ -100,11 +100,14 @@ Recent decisions affecting current work:
 - [05-03]: QE veto power on severity classification to prevent gaming
 - [05-03]: Release thresholds: Zero S0/S1, max 3 S2 bugs
 - [05-03]: Severity downgrade requires written justification + QE approval
+- [05-05]: Continuous testing on main replaces batch RC testing
+- [05-05]: QE tests every merge based on blast radius assessment
+- [05-05]: Release week is for sign-off, not testing crunch (< 8 hrs target)
+- [05-05]: QE has veto power on release with documented criteria
 
 ### Research Flags
 
 - Phase 7 (OTA Integration): HIGH priority research needed for Stallion production readiness
-- Phase 5 (Risk-Based QE): MEDIUM priority - may need research if coupling hotspots unclear
 - Phase 6 (Test Automation): LOW priority - Maestro CI stability if E2E setup unknown
 
 ### Pending Todos
@@ -118,8 +121,8 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-08
-Stopped at: Completed 05-03-PLAN.md (Bug Triage Framework)
+Stopped at: Completed 05-05-PLAN.md (QE Workflow) - Phase 5 complete
 Resume file: None
 
 ---
-*Next step: Continue Phase 5 execution (05-05 remaining)*
+*Next step: Begin Phase 6 (Test Automation) planning*
