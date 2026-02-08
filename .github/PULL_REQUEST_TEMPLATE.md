@@ -46,7 +46,30 @@
 - [ ] Manual testing completed
 - [ ] Edge cases considered
 
-## Checklist
+## Definition of Done
+
+Before marking this PR as ready for review, verify:
+
+**Code Quality**
+- [ ] Code compiles without warnings
+- [ ] ESLint and TypeScript checks pass
+- [ ] No console.log or debugging code committed
+- [ ] Self-review completed
+
+**Testing**
+- [ ] Unit tests written for new code
+- [ ] Unit tests pass locally
+- [ ] Manual testing completed on device
+- [ ] Edge cases considered and tested
+
+**Review Ready**
+- [ ] PR is focused and under 400 lines
+- [ ] PR description complete with context
+- [ ] All CI checks pass
+
+See: [Full Definition of Done](playbook/developer-workflow/definition-of-done.md) for additional items when applicable.
+
+## PR Checklist
 - [ ] My code follows the project style guidelines
 - [ ] I have performed a self-review
 - [ ] I have added tests that prove my fix/feature works
