@@ -5,38 +5,38 @@
 See: .planning/PROJECT.md (updated 2026-02-05)
 
 **Core value:** Ship small, ship often, ship with confidence — every change that's ready should be releasable without breaking anything else.
-**Current focus:** Phase 6 Test Automation - IN PROGRESS
+**Current focus:** Phase 6 Test Automation - COMPLETE
 
 ## Current Position
 
-Phase: 6 of 9 (Test Automation)
-Plan: 4 of 5 in current phase (06-01, 06-02, 06-03, 06-04 complete)
-Status: In progress
-Last activity: 2026-02-08 — Completed 06-04-PLAN.md (Component Catalog & Integration Testing)
+Phase: 6 of 9 (Test Automation) - COMPLETE
+Plan: 5 of 5 in current phase
+Status: Phase complete
+Last activity: 2026-02-08 — Completed 06-05-PLAN.md (Device Matrix and Flaky Test Management)
 
-Progress: [██████████████████░░] 59% (23/39 plans complete)
+Progress: [███████████████████░] 67% (26/39 plans complete)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 23
-- Average duration: 5.2min
-- Total execution time: 120min
+- Total plans completed: 26
+- Average duration: 5.1min
+- Total execution time: 132min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 01-feature-flags | 3 | 10min | 3.3min |
-| 02-ci-pipeline | 4 | 11min | 2.75min |
-| 03-developer-workflow | 3 | 16min | 5.3min |
+| 01-feature-flags | 3/3 | 10min | 3.3min |
+| 02-ci-pipeline | 4/4 | 11min | 2.75min |
+| 03-developer-workflow | 3/3 | 16min | 5.3min |
 | 04-trunk-based-development | 4/4 | 23min | 5.75min |
 | 05-risk-based-qe | 5/5 | 46min | 9.2min |
-| 06-test-automation | 4/5 | 14min | 3.5min |
+| 06-test-automation | 5/5 | 18min | 3.6min |
 
 **Recent Trend:**
-- Last 5 plans: 06-01 (3min), 06-02 (4min), 06-03 (3min), 06-04 (4min)
-- Trend: Consistent, Phase 6 nearing completion
+- Last 5 plans: 06-02 (4min), 06-03 (3min), 06-04 (4min), 06-05 (4min)
+- Trend: Consistent, Phase 6 COMPLETE
 
 *Updated after each plan completion*
 
@@ -116,6 +116,10 @@ Recent decisions affecting current work:
 - [06-04]: a11y addon with axe-core for accessibility validation
 - [06-04]: Stories required for design system and shared components
 - [06-04]: Integration tests use MSW at network level, not import mocking
+- [06-05]: Device matrix driven by app analytics (not assumptions)
+- [06-05]: 5% failure rate threshold defines flaky test
+- [06-05]: 24-hour quarantine SLA for flaky tests
+- [06-05]: 2-week maximum quarantine before removal
 
 ### Research Flags
 
@@ -133,8 +137,8 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-08
-Stopped at: Completed 06-04-PLAN.md (Component Catalog & Integration Testing)
+Stopped at: Completed 06-05-PLAN.md (Device Matrix and Flaky Test Management)
 Resume file: None
 
 ---
-*Next step: Execute 06-05-PLAN.md (Complete Test Automation phase)*
+*Next step: Phase 7 OTA Integration (requires HIGH priority research)*
