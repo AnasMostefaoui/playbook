@@ -136,23 +136,23 @@ Plans:
 **Goal**: JS-only changes ship in hours via OTA; native changes follow store release path
 **Depends on**: Phase 4 (stable trunk-based), Phase 5 (risk-based QE), Phase 6 (test automation)
 **Requirements**: OTA-01, OTA-02, OTA-03, OTA-04, OTA-05, OTA-06, OTA-07, OTA-08, REL-05
-**Research Flag**: HIGH - Stallion production readiness needs validation before implementation
+**Research**: Complete (07-RESEARCH.md) - Stallion validated as production-ready
 **Success Criteria** (what must be TRUE):
   1. JS-only changes deploy via Stallion OTA without store release
   2. CI automatically classifies PRs as native-touching or JS-only
-  3. Staged rollouts (1% -> 10% -> 50% -> 100%) with monitoring gates
+  3. Staged rollouts (5% -> 25% -> 50% -> 100%) with monitoring gates
   4. OTA rollback procedure is tested and documented
   5. Hotfix fast path works: JS via OTA, native via expedited store
-**Plans**: TBD
+**Plans**: 7 plans in 2 waves
 
 Plans:
-- [ ] 07-01: Stallion research and alternatives evaluation
-- [ ] 07-02: Stallion integration and bundle management
-- [ ] 07-03: Native vs JS change detection in CI
-- [ ] 07-04: Staged rollouts and monitoring
-- [ ] 07-05: OTA rollback procedure
-- [ ] 07-06: Hotfix fast path and compatibility matrix
-- [ ] 07-07: Release automation (Fastlane)
+- [ ] 07-01-PLAN.md — Stallion evaluation and OTA strategy (OTA-02, OTA-07)
+- [ ] 07-02-PLAN.md — Stallion integration and compatibility matrix (OTA-01, OTA-08)
+- [ ] 07-03-PLAN.md — Native vs JS change detection in CI (OTA-03)
+- [ ] 07-04-PLAN.md — Staged rollouts and monitoring gates (OTA-04)
+- [ ] 07-05-PLAN.md — OTA rollback procedure (OTA-05)
+- [ ] 07-06-PLAN.md — Hotfix fast path (REL-05)
+- [ ] 07-07-PLAN.md — Fastlane release automation (OTA-06)
 
 ### Phase 8: Architecture
 **Goal**: Reduced coupling means changes have smaller blast radius
