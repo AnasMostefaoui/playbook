@@ -17,8 +17,8 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 3: Developer Workflow** - PR review, pairing, and quality culture
 - [x] **Phase 4: Trunk-Based Development** - Single source of truth branching strategy
 - [x] **Phase 5: Risk-Based QE** - Smart testing that unblocks the QE bottleneck
-- [ ] **Phase 6: Test Automation** - Automated test coverage across all levels
-- [ ] **Phase 7: OTA Integration** - JS-only changes ship in hours, not weeks
+- [x] **Phase 6: Test Automation** - Automated test coverage across all levels
+- [x] **Phase 7: OTA Integration** - JS-only changes ship in hours, not weeks
 - [ ] **Phase 8: Architecture** - Reduce coupling to reduce blast radius
 - [ ] **Phase 9: Documentation** - Runbooks and guides for sustainable operations
 
@@ -205,7 +205,7 @@ Note: Phases 8 (Architecture) and 9 (Documentation) can run in parallel with lat
 | 4. Trunk-Based Development | 4/4 | Complete | 2026-02-08 |
 | 5. Risk-Based QE | 5/5 | Complete | 2026-02-08 |
 | 6. Test Automation | 5/5 | Complete | 2026-02-08 |
-| 7. OTA Integration | 0/7 | Not started | - |
+| 7. OTA Integration | 7/7 | Complete | 2026-02-08 |
 | 8. Architecture | 0/4 | Not started | - |
 | 9. Documentation | 0/4 | Not started | - |
 
@@ -219,4 +219,6 @@ Note: Phases 8 (Architecture) and 9 (Documentation) can run in parallel with lat
 *Phase 3 complete: 2026-02-07*
 *Phase 4 complete: 2026-02-08*
 *Phase 5 complete: 2026-02-08*
+*Phase 6 complete: 2026-02-08*
+*Phase 7 complete: 2026-02-08*
 *Depth: Comprehensive (9 phases, 39 plans)*
