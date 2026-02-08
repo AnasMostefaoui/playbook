@@ -1,0 +1,149 @@
+# .github/workflows/ota-deploy.yml
+name: OTA Deployment
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check-changes:
+    name: Check Change Type
+    runs-on: ubuntu-latest
+    outputs:
+      js_only: ${{ steps.path.outputs.js_only }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2  # Need previous commit for comparison
+
+      - name: Detect change types
+        uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          base: HEAD~1
+          filters: |
+            native:
+              - 'ios/**'
+              - 'android/**'
+              - 'Podfile*'
+              - '*.podspec'
+              - '**/build.gradle'
+              - '**/settings.gradle'
+              - 'package.json'
+              - 'package-lock.json'
+              - 'yarn.lock'
+            js_only:
+              - 'src/**'
+              - 'assets/**'
+              - '!src/**/*.native.*'
+
+      - name: Determine deployment path
+        id: path
+        run: |
+          if [ "${{ steps.filter.outputs.native }}" = "true" ]; then
+            echo "js_only=false" >> $GITHUB_OUTPUT
+            echo "Native changes detected - skipping OTA"
+          else
+            echo "js_only=true" >> $GITHUB_OUTPUT
+            echo "JS-only changes - proceeding with OTA"
+          fi
+
+  deploy-ota:
+    name: Deploy to Stallion (Canary)
+    needs: check-changes
+    if: needs.check-changes.outputs.js_only == 'true'
+    runs-on: ubuntu-latest
+    env:
+      STALLION_API_KEY: ${{ secrets.STALLION_API_KEY }}
+      COMMIT_SHA: ${{ github.sha }}
+      COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+      SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK_RELEASES }}
+      WORKFLOW_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build iOS bundle
+        run: |
+          mkdir -p ios-bundle/assets
+          npx react-native bundle \
+            --platform ios \
+            --dev false \
+            --entry-file index.js \
+            --bundle-output ios-bundle/main.jsbundle \
+            --assets-dest ios-bundle/assets
+
+      - name: Build Android bundle
+        run: |
+          mkdir -p android-bundle/assets
+          npx react-native bundle \
+            --platform android \
+            --dev false \
+            --entry-file index.js \
+            --bundle-output android-bundle/index.android.bundle \
+            --assets-dest android-bundle/assets
+
+      - name: Deploy to Stallion (5% Canary)
+        run: |
+          npx stallion release \
+            --channel production \
+            --percentage 5 \
+            --notes "$COMMIT_MESSAGE" \
+            --platform all
+
+      - name: Notify Slack - Canary Deployed
+        if: success()
+        run: |
+          # Escape special characters in commit message for JSON
+          ESCAPED_MESSAGE=$(echo "$COMMIT_MESSAGE" | jq -Rs '.' | sed 's/^"//;s/"$//')
+          curl -X POST "$SLACK_WEBHOOK" \
+            -H 'Content-type: application/json' \
+            -d "{
+              \"text\": \"OTA Canary Release (5%)\",
+              \"blocks\": [
+                {
+                  \"type\": \"section\",
+                  \"text\": {
+                    \"type\": \"mrkdwn\",
+                    \"text\": \"*OTA Release Started*\\n\\n*Commit:* \`${COMMIT_SHA}\`\\n*Message:* ${ESCAPED_MESSAGE}\\n*Rollout:* 5% canary\\n*Channel:* production\\n\\n<https://console.stalliontech.io|View in Stallion Console>\"
+                  }
+                }
+              ]
+            }"
+
+      - name: Notify Slack - Deployment Failed
+        if: failure()
+        run: |
+          # Escape special characters in commit message for JSON
+          ESCAPED_MESSAGE=$(echo "$COMMIT_MESSAGE" | jq -Rs '.' | sed 's/^"//;s/"$//')
+          curl -X POST "$SLACK_WEBHOOK" \
+            -H 'Content-type: application/json' \
+            -d "{
+              \"text\": \"OTA Deployment Failed\",
+              \"blocks\": [
+                {
+                  \"type\": \"section\",
+                  \"text\": {
+                    \"type\": \"mrkdwn\",
+                    \"text\": \"*OTA Deployment Failed*\\n\\n*Commit:* \`${COMMIT_SHA}\`\\n*Message:* ${ESCAPED_MESSAGE}\\n*Channel:* production\\n\\n<${WORKFLOW_URL}|View Workflow Run>\"
+                  }
+                }
+              ]
+            }"
+
+# Manual promotion workflow (separate trigger)
+# See playbook/ota-integration/staged-rollout.md for manual advancement
+# Advancement to 25% -> 50% -> 100% requires monitoring validation
