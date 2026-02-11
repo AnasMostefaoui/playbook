@@ -131,23 +131,43 @@ gantt
 
 ```mermaid
 flowchart TD
-    A[Thursday: Last Call Announced] --> B{Is your PR merged?}
+    A[Thursday: Last Call Announced] --> B{What's your PR status?}
 
-    B -->|Yes, merged to main| C[✅ Included in this release]
-    B -->|No, still in progress| D{Can you finish by Monday?}
+    B -->|Already merged| C[✅ Included in v9.5.0]
+    B -->|In review, tests passing| D{Will review complete by Friday?}
+    B -->|Still in development| F[➡️ Goes in v9.6.0]
+    B -->|Tests failing / bugs found| F
 
-    D -->|Yes| E[Rush to merge before branch cut]
-    D -->|No| F[Goes in NEXT release - that's OK!]
+    D -->|Yes, approved + merged| C
+    D -->|No, or issues found| F
 
-    subgraph "After Monday Branch Cut"
-        G[Main continues with v9.6.0 work]
-        H[Release branch only gets cherry-picks]
+    F --> G[Continue working at normal pace]
+    G --> H[Merge when ready - goes to v9.6.0]
+
+    subgraph "The Golden Rule"
+        I[Never rush to meet a release]
+        J[Quality > Schedule]
+        K[Next train leaves in 2 weeks]
     end
 
-    C --> H
-    E --> H
-    F --> G
+    style F fill:#74c0fc
+    style G fill:#51cf66
+    style I fill:#ffd43b
+    style J fill:#ffd43b
+    style K fill:#ffd43b
 ```
+
+**The healthy mindset:**
+
+| PR Status at Last Call | Action | Why |
+|------------------------|--------|-----|
+| ✅ Merged | In this release | Already done |
+| 🔍 In review, tests pass | Can make it IF approved by Friday | No rushing, normal review |
+| 🚧 Still coding | Next release | Don't rush = don't create bugs |
+| ❌ Tests failing | Next release | Fix properly, don't ship broken |
+| 🐛 Bugs found in review | Next release | Quality over schedule |
+
+> **Remember:** The release train runs every 2 weeks. Missing one train is not a crisis — shipping bugs is.
 
 ### The Two Parallel Tracks
 
