@@ -113,17 +113,19 @@ gantt
     dateFormat  YYYY-MM-DD
 
     section Main Branch
-        v9.5.0 features      :a1, 2026-02-10, 4d
-        v9.6.0 features      :a2, 2026-02-14, 10d
+        v9.5.0 features      :a1, 2026-02-03, 14d
+        Branch Cut           :milestone, m2, 2026-02-17, 0d
+        v9.6.0 features      :a2, 2026-02-17, 14d
 
     section v9.5.0 Release
         Last Call Announced  :milestone, m1, 2026-02-13, 0d
-        Branch Cut           :milestone, m2, 2026-02-17, 0d
         QE + Fixes           :a3, 2026-02-17, 2d
         Submit               :milestone, m3, 2026-02-19, 0d
         Rollout              :a4, 2026-02-19, 3d
         Branch Deleted       :milestone, m4, 2026-02-22, 0d
 ```
+
+> **Reading the chart:** The branch cut (Feb 17) marks the exact point where v9.5.0 features end and v9.6.0 features begin on main. Everything before that line goes into v9.5.0. Everything after goes into v9.6.0.
 
 ### What "Last Call" Means (Not "Freeze")
 
