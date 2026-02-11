@@ -172,6 +172,167 @@ flowchart LR
     end
 ```
 
+### Commit-Level View: Normal Release
+
+This shows the actual git commits during a release cycle.
+
+```mermaid
+gitGraph
+    commit id: "feat: video player"
+    commit id: "feat: auth refresh"
+    commit id: "fix: memory leak"
+    commit id: "feat: payment flow" tag: "v9.5.0 branch cut"
+    branch release/9.5.0
+    checkout release/9.5.0
+    commit id: "chore: bump to 9.5.0"
+    checkout main
+    commit id: "feat: new onboarding"
+    commit id: "feat: dark mode"
+    checkout release/9.5.0
+    commit id: "chore: submit to stores"
+    checkout main
+    commit id: "feat: push notifications"
+    commit id: "refactor: api client"
+```
+
+**Reading this diagram:**
+- **Main branch (top)**: Continuous feature development
+- **Release branch**: Cut at "v9.5.0 branch cut" tag, lives briefly
+- After cut: main gets v9.6.0 features, release branch gets version bump + submission
+
+---
+
+### Commit-Level View: Bug Found During Release
+
+What happens when QE finds a bug in the release candidate.
+
+```mermaid
+gitGraph
+    commit id: "feat: video player"
+    commit id: "feat: auth refresh"
+    commit id: "feat: payment flow" tag: "v9.5.0 cut"
+    branch release/9.5.0
+    checkout release/9.5.0
+    commit id: "chore: bump version"
+    checkout main
+    commit id: "feat: onboarding"
+    checkout release/9.5.0
+    commit id: "test: QE testing" type: HIGHLIGHT
+    checkout main
+    commit id: "fix: crash on login" type: HIGHLIGHT
+    checkout release/9.5.0
+    cherry-pick id: "fix: crash on login" tag: "cherry-pick"
+    checkout main
+    commit id: "feat: dark mode"
+    checkout release/9.5.0
+    commit id: "chore: submit"
+```
+
+**The bug fix flow:**
+1. QE finds bug during testing on release branch
+2. Developer fixes bug **on main first** (normal PR process)
+3. Fix is **cherry-picked** from main → release branch
+4. Never commit directly to release branch
+
+---
+
+### Commit-Level View: Multiple Bugs During Release
+
+A more realistic scenario with multiple fixes.
+
+```mermaid
+gitGraph
+    commit id: "feat: A"
+    commit id: "feat: B"
+    commit id: "feat: C" tag: "v9.5.0 cut"
+    branch release/9.5.0
+    commit id: "bump: 9.5.0"
+    checkout main
+    commit id: "feat: D (9.6.0)"
+    commit id: "fix: bug-1" type: HIGHLIGHT
+    checkout release/9.5.0
+    cherry-pick id: "fix: bug-1"
+    checkout main
+    commit id: "feat: E (9.6.0)"
+    commit id: "fix: bug-2" type: HIGHLIGHT
+    checkout release/9.5.0
+    cherry-pick id: "fix: bug-2"
+    commit id: "submit"
+    checkout main
+    commit id: "feat: F (9.6.0)"
+    checkout release/9.5.0
+    commit id: "rollout: 5%"
+    checkout main
+    commit id: "fix: bug-3 (hotfix)" type: REVERSE
+    checkout release/9.5.0
+    cherry-pick id: "fix: bug-3 (hotfix)"
+    commit id: "rollout: 100%"
+```
+
+**Key observations:**
+- `fix: bug-1` and `fix: bug-2`: Found during QE, fixed on main, cherry-picked
+- `fix: bug-3`: Found during rollout (production), still fixed on main first, then cherry-picked
+- Main branch never stops - v9.6.0 features continue throughout
+
+---
+
+### Commit-Level View: Hotfix After Release
+
+Bug found in production after v9.5.0 is fully released.
+
+```mermaid
+gitGraph
+    commit id: "v9.5.0 shipped"
+    commit id: "feat: X (9.6.0)"
+    commit id: "feat: Y (9.6.0)"
+    branch hotfix/9.5.1
+    checkout main
+    commit id: "fix: critical bug" type: REVERSE
+    checkout hotfix/9.5.1
+    cherry-pick id: "fix: critical bug"
+    commit id: "bump: 9.5.1"
+    commit id: "submit expedited" tag: "v9.5.1"
+    checkout main
+    commit id: "feat: Z (9.6.0)"
+```
+
+**Hotfix scenario:**
+- v9.5.0 is already in production
+- Critical bug found by users
+- Create `hotfix/9.5.1` branch from the v9.5.0 tag
+- Fix on main first, cherry-pick to hotfix branch
+- Expedited store submission
+
+---
+
+### Decision Tree: Where Does the Fix Go?
+
+```mermaid
+flowchart TD
+    A[🐛 Bug Found] --> B{Where was it found?}
+
+    B -->|During QE on release branch| C[Fix on main first]
+    B -->|During staged rollout| C
+    B -->|In production after release| D{Is release branch still alive?}
+
+    D -->|Yes| C
+    D -->|No| E[Create hotfix branch from tag]
+
+    C --> F[Cherry-pick to release branch]
+    E --> G[Cherry-pick to hotfix branch]
+
+    F --> H[Continue release process]
+    G --> I[Expedited submission]
+
+    subgraph "Golden Rule"
+        J[Always fix on main FIRST]
+        K[Then cherry-pick to release/hotfix]
+        L[Never commit directly to release branch]
+    end
+```
+
+---
+
 ### Summary: What Happens When
 
 | Day | Main Branch | Release Branch |
