@@ -69,45 +69,126 @@ flowchart LR
 
 ## 2. Release Train Timeline
 
-Biweekly release cadence.
+Biweekly release cadence with parallel development.
+
+### The Key Insight: Main Never Stops
+
+```mermaid
+flowchart TD
+    subgraph "Common Misconception ❌"
+        M1[Main freezes during release]
+    end
+
+    subgraph "Reality ✅"
+        M2[Main continues for NEXT release]
+        M3[Release branch is a snapshot]
+        M4[Only cherry-picks go to release branch]
+    end
+```
+
+### How Two Releases Overlap
+
+```mermaid
+gitGraph
+    commit id: "feat-A"
+    commit id: "feat-B"
+    commit id: "feat-C" tag: "v9.5.0 cut here"
+    branch release/9.5.0
+    checkout main
+    commit id: "feat-D (v9.6.0)"
+    commit id: "feat-E (v9.6.0)"
+    checkout release/9.5.0
+    commit id: "cherry-pick fix"
+    commit id: "submit to stores"
+    checkout main
+    commit id: "feat-F (v9.6.0)"
+    commit id: "feat-G (v9.6.0)"
+```
+
+### Timeline Explained
 
 ```mermaid
 gantt
-    title Release Train Schedule
+    title Release Train: v9.5.0 and v9.6.0 Overlap
     dateFormat  YYYY-MM-DD
-    section Week 1
-        Feature Development    :a1, 2026-02-10, 5d
-        Code Freeze Announced  :milestone, m1, 2026-02-13, 0d
-    section Week 2
-        Release Branch Cut     :milestone, m2, 2026-02-17, 0d
-        QE Smoke Testing       :a2, 2026-02-17, 2d
-        Store Submission       :milestone, m3, 2026-02-19, 0d
-        Staged Rollout         :a3, 2026-02-19, 3d
-        Branch Deleted         :milestone, m4, 2026-02-21, 0d
+
+    section Main Branch
+        v9.5.0 features      :a1, 2026-02-10, 4d
+        v9.6.0 features      :a2, 2026-02-14, 10d
+
+    section v9.5.0 Release
+        Last Call Announced  :milestone, m1, 2026-02-13, 0d
+        Branch Cut           :milestone, m2, 2026-02-17, 0d
+        QE + Fixes           :a3, 2026-02-17, 2d
+        Submit               :milestone, m3, 2026-02-19, 0d
+        Rollout              :a4, 2026-02-19, 3d
+        Branch Deleted       :milestone, m4, 2026-02-22, 0d
 ```
+
+### What "Last Call" Means (Not "Freeze")
+
+```mermaid
+flowchart TD
+    A[Thursday: Last Call Announced] --> B{Is your PR merged?}
+
+    B -->|Yes, merged to main| C[✅ Included in this release]
+    B -->|No, still in progress| D{Can you finish by Monday?}
+
+    D -->|Yes| E[Rush to merge before branch cut]
+    D -->|No| F[Goes in NEXT release - that's OK!]
+
+    subgraph "After Monday Branch Cut"
+        G[Main continues with v9.6.0 work]
+        H[Release branch only gets cherry-picks]
+    end
+
+    C --> H
+    E --> H
+    F --> G
+```
+
+### The Two Parallel Tracks
 
 ```mermaid
 flowchart LR
-    subgraph "Week 1"
-        A[Development] --> B[T-3: Freeze Announced]
+    subgraph "Main Branch (never stops)"
+        M1[v9.5.0 features] --> M2[Branch cut point]
+        M2 --> M3[v9.6.0 features]
+        M3 --> M4[v9.6.0 continues...]
     end
 
-    subgraph "Week 2"
-        B --> C[Monday: Cut Branch]
-        C --> D[Tue-Wed: QE Testing]
-        D --> E[Wednesday: Submit]
-        E --> F[Thu-Fri: Rollout]
-        F --> G[Delete Branch]
+    subgraph "Release Branch (short-lived)"
+        M2 -.->|snapshot| R1[release/9.5.0]
+        R1 --> R2[QE testing]
+        R2 --> R3[Cherry-pick fixes]
+        R3 --> R4[Submit to stores]
+        R4 --> R5[Delete branch]
     end
 
-    G --> H[Next Cycle]
+    subgraph "Cherry-picks (critical fixes only)"
+        M3 -.->|critical bug found| R3
+    end
 ```
 
+### Summary: What Happens When
+
+| Day | Main Branch | Release Branch |
+|-----|-------------|----------------|
+| **Thursday** | "Last call for v9.5.0" announced | — |
+| **Friday** | Keep merging PRs | — |
+| **Monday AM** | Branch cut from main | Created from main |
+| **Monday PM** | Start v9.6.0 work | QE testing begins |
+| **Tuesday** | v9.6.0 development | Fix critical bugs (cherry-pick) |
+| **Wednesday** | v9.6.0 development | Submit to stores |
+| **Thu-Fri** | v9.6.0 development | Staged rollout |
+| **Friday** | v9.6.0 development | Branch deleted |
+
 **Key Points:**
-- Code freeze announced Thursday (T-3)
-- Branch cut Monday morning
-- Submit to stores by Wednesday
-- Branch lives max 2-3 days
+- **Main never freezes** - only the release branch is short-lived
+- **"Last call"** (not "freeze") = deadline to merge for this release
+- **After branch cut**: main = next release, release branch = current release
+- **Cherry-picks**: critical fixes go from main → release branch
+- **Overlap is normal**: v9.5.0 is rolling out while v9.6.0 is being built
 
 ---
 
