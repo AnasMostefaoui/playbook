@@ -172,136 +172,142 @@ flowchart LR
     end
 ```
 
-### Commit-Level View: Normal Release
+### Commit-Level View: Normal Release (No Bugs)
 
-This shows the actual git commits during a release cycle.
+This shows a clean release with no bugs found.
 
 ```mermaid
 gitGraph
-    commit id: "feat: video player"
-    commit id: "feat: auth refresh"
-    commit id: "fix: memory leak"
-    commit id: "feat: payment flow" tag: "v9.5.0 branch cut"
+    commit id: "feat-1 (9.5.0)"
+    commit id: "feat-2 (9.5.0)"
+    commit id: "feat-3 (9.5.0)"
     branch release/9.5.0
-    checkout release/9.5.0
-    commit id: "chore: bump to 9.5.0"
+    commit id: "bump-version"
     checkout main
-    commit id: "feat: new onboarding"
-    commit id: "feat: dark mode"
+    commit id: "feat-4 (9.6.0)"
+    commit id: "feat-5 (9.6.0)"
     checkout release/9.5.0
-    commit id: "chore: submit to stores"
+    commit id: "submit-to-stores" tag: "v9.5.0"
     checkout main
-    commit id: "feat: push notifications"
-    commit id: "refactor: api client"
+    commit id: "feat-6 (9.6.0)"
 ```
 
 **Reading this diagram:**
-- **Main branch (top)**: Continuous feature development
-- **Release branch**: Cut at "v9.5.0 branch cut" tag, lives briefly
-- After cut: main gets v9.6.0 features, release branch gets version bump + submission
+- **Branch point**: Release branch created after `feat-3` — that's the cut point
+- **Main continues**: `feat-4`, `feat-5`, `feat-6` are v9.6.0 work (happens in parallel)
+- **Release branch**: Only has version bump and submission — no feature work
 
 ---
 
-### Commit-Level View: Bug Found During Release
+### Commit-Level View: Bug Found During QE
 
 What happens when QE finds a bug in the release candidate.
 
 ```mermaid
 gitGraph
-    commit id: "feat: video player"
-    commit id: "feat: auth refresh"
-    commit id: "feat: payment flow" tag: "v9.5.0 cut"
+    commit id: "feat-1 (9.5.0)"
+    commit id: "feat-2 (9.5.0)"
+    commit id: "feat-3 (9.5.0)"
     branch release/9.5.0
-    checkout release/9.5.0
-    commit id: "chore: bump version"
+    commit id: "bump-version"
     checkout main
-    commit id: "feat: onboarding"
+    commit id: "feat-4 (9.6.0)"
+    commit id: "BUG-FIX-101" type: HIGHLIGHT
+    commit id: "feat-5 (9.6.0)"
     checkout release/9.5.0
-    commit id: "test: QE testing" type: HIGHLIGHT
+    commit id: "pick-BUG-FIX-101" type: HIGHLIGHT
+    commit id: "submit" tag: "v9.5.0"
     checkout main
-    commit id: "fix: crash on login" type: HIGHLIGHT
-    checkout release/9.5.0
-    cherry-pick id: "fix: crash on login" tag: "cherry-pick"
-    checkout main
-    commit id: "feat: dark mode"
-    checkout release/9.5.0
-    commit id: "chore: submit"
+    commit id: "feat-6 (9.6.0)"
 ```
 
-**The bug fix flow:**
-1. QE finds bug during testing on release branch
-2. Developer fixes bug **on main first** (normal PR process)
-3. Fix is **cherry-picked** from main → release branch
-4. Never commit directly to release branch
+**The bug fix flow (numbered steps):**
+
+```
+1. QE tests release/9.5.0, finds bug
+2. Developer creates PR to fix bug on MAIN (not release branch)
+3. PR merged to main as "BUG-FIX-101"
+4. Developer runs: git cherry-pick <commit-hash> on release branch
+5. Cherry-picked commit appears as "pick-BUG-FIX-101" on release
+6. Both branches now have the fix
+```
+
+**Why fix on main first?**
+- Fix goes into v9.6.0 automatically (no regression)
+- Release branch only gets the specific fix
+- Clean history on both branches
 
 ---
 
 ### Commit-Level View: Multiple Bugs During Release
 
-A more realistic scenario with multiple fixes.
+A realistic scenario: 2 bugs during QE, 1 bug during rollout.
 
 ```mermaid
 gitGraph
-    commit id: "feat: A"
-    commit id: "feat: B"
-    commit id: "feat: C" tag: "v9.5.0 cut"
+    commit id: "feat-1"
+    commit id: "feat-2"
+    commit id: "feat-3"
     branch release/9.5.0
-    commit id: "bump: 9.5.0"
+    commit id: "bump"
     checkout main
-    commit id: "feat: D (9.6.0)"
-    commit id: "fix: bug-1" type: HIGHLIGHT
+    commit id: "feat-4"
+    commit id: "FIX-BUG-A" type: HIGHLIGHT
     checkout release/9.5.0
-    cherry-pick id: "fix: bug-1"
+    commit id: "pick-FIX-A" type: HIGHLIGHT
     checkout main
-    commit id: "feat: E (9.6.0)"
-    commit id: "fix: bug-2" type: HIGHLIGHT
+    commit id: "feat-5"
+    commit id: "FIX-BUG-B" type: HIGHLIGHT
     checkout release/9.5.0
-    cherry-pick id: "fix: bug-2"
+    commit id: "pick-FIX-B" type: HIGHLIGHT
     commit id: "submit"
     checkout main
-    commit id: "feat: F (9.6.0)"
+    commit id: "feat-6"
+    commit id: "FIX-BUG-C" type: REVERSE
     checkout release/9.5.0
-    commit id: "rollout: 5%"
-    checkout main
-    commit id: "fix: bug-3 (hotfix)" type: REVERSE
-    checkout release/9.5.0
-    cherry-pick id: "fix: bug-3 (hotfix)"
-    commit id: "rollout: 100%"
+    commit id: "pick-FIX-C" type: REVERSE
+    commit id: "rollout-100" tag: "v9.5.0"
 ```
 
-**Key observations:**
-- `fix: bug-1` and `fix: bug-2`: Found during QE, fixed on main, cherry-picked
-- `fix: bug-3`: Found during rollout (production), still fixed on main first, then cherry-picked
-- Main branch never stops - v9.6.0 features continue throughout
+**Timeline of events:**
+| When | What Happened | On Main | On Release |
+|------|---------------|---------|------------|
+| Day 1 | Branch cut | feat-3 is last 9.5.0 commit | Branch created |
+| Day 2 | QE finds Bug A | FIX-BUG-A merged | Cherry-pick applied |
+| Day 2 | QE finds Bug B | FIX-BUG-B merged | Cherry-pick applied |
+| Day 3 | Submit to stores | feat-5, feat-6 continue | Submitted |
+| Day 4 | Bug C found in 5% rollout | FIX-BUG-C merged | Cherry-pick applied |
+| Day 5 | All clear | v9.6.0 continues | Rollout to 100% |
 
 ---
 
-### Commit-Level View: Hotfix After Release
+### Commit-Level View: Hotfix After Release Complete
 
-Bug found in production after v9.5.0 is fully released.
+Bug found in production AFTER the release branch was deleted.
 
 ```mermaid
 gitGraph
-    commit id: "v9.5.0 shipped"
-    commit id: "feat: X (9.6.0)"
-    commit id: "feat: Y (9.6.0)"
+    commit id: "v9.5.0-release" tag: "v9.5.0"
+    commit id: "feat-A (9.6.0)"
+    commit id: "feat-B (9.6.0)"
+    commit id: "CRITICAL-FIX" type: REVERSE
     branch hotfix/9.5.1
-    checkout main
-    commit id: "fix: critical bug" type: REVERSE
     checkout hotfix/9.5.1
-    cherry-pick id: "fix: critical bug"
-    commit id: "bump: 9.5.1"
-    commit id: "submit expedited" tag: "v9.5.1"
+    commit id: "pick-CRITICAL" type: REVERSE
+    commit id: "bump-9.5.1"
+    commit id: "expedited-submit" tag: "v9.5.1"
     checkout main
-    commit id: "feat: Z (9.6.0)"
+    commit id: "feat-C (9.6.0)"
+    commit id: "feat-D (9.6.0)"
 ```
 
 **Hotfix scenario:**
-- v9.5.0 is already in production
-- Critical bug found by users
-- Create `hotfix/9.5.1` branch from the v9.5.0 tag
-- Fix on main first, cherry-pick to hotfix branch
-- Expedited store submission
+1. v9.5.0 shipped, release branch deleted
+2. Critical bug found in production (by users)
+3. Fix created on main as `CRITICAL-FIX`
+4. Create `hotfix/9.5.1` branch FROM the v9.5.0 tag (not from main!)
+5. Cherry-pick the fix to hotfix branch
+6. Expedited store submission
 
 ---
 
