@@ -244,12 +244,42 @@ Total: 10 minutes max
 
 ---
 
-## Slide 14: What We're NOT Doing
+## Slide 14: Quality = Speed (Not Bureaucracy)
+
+**This is NOT about slowing down. It's about going faster without breaking things.**
+
+| Old Way (Slow) | New Way (Fast) |
+|----------------|----------------|
+| 1000-line PR | Five 200-line PRs |
+| 3-day review cycle | Same-day reviews |
+| Bugs found by QE (week 2) | Bugs caught by tests (minute 2) |
+| Full regression restart | Test what changed |
+| Wait for store release | OTA in hours |
+
+**The math:**
+```
+Rush a big PR:     3 days review + QE finds bugs + rework = 2 weeks
+Small PRs + tests: Same-day reviews + tests catch bugs   = 3 days
+```
+
+> **Speaker Notes:**
+> I want to be crystal clear: this is not about adding bureaucracy or slowing down. The old way IS slow — big PRs take days to review, bugs get found late, QE restarts testing, releases slip. The new way is actually faster — small PRs get reviewed same-day, tests catch bugs immediately, QE focuses on what changed. Quality isn't a gate that slows you down. It's the infrastructure that lets you go fast.
+
+---
+
+## Slide 15: What We're NOT Doing
 
 - ❌ Rewriting the codebase
 - ❌ Adding bureaucracy for its own sake
 - ❌ Expecting perfection from day one
 - ❌ Ignoring what's already working
+- ❌ Creating gates that block people
+- ❌ Measuring busywork (PRs reviewed, tests written)
+
+**What we ARE doing:**
+- ✅ Removing friction (merge conflicts, long reviews, QE restarts)
+- ✅ Catching problems earlier (cheaper to fix)
+- ✅ Shipping more often (smaller batches = less risk)
 
 > **Speaker Notes:**
 > Let me be clear about what this isn't. We're not rewriting the app. We're not adding process for the sake of process. We're not expecting everyone to be perfect immediately. And we're not throwing out what already works. This is evolution, not revolution.

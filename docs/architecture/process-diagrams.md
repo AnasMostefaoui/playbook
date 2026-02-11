@@ -6,6 +6,44 @@ Visual guides for key processes in the Mobile Team Operating Playbook.
 
 ---
 
+## Quality = Speed (Not Bureaucracy)
+
+```mermaid
+flowchart LR
+    subgraph "OLD WAY (Slow)"
+        A1[Big PR] --> A2[Long review]
+        A2 --> A3[Bugs found late]
+        A3 --> A4[QE restarts testing]
+        A4 --> A5[Release delayed]
+    end
+
+    subgraph "NEW WAY (Fast)"
+        B1[Small PR] --> B2[Quick review]
+        B2 --> B3[Tests catch bugs early]
+        B3 --> B4[QE tests only changes]
+        B4 --> B5[Release on schedule]
+    end
+```
+
+| Practice | Why It's FASTER (Not Slower) |
+|----------|------------------------------|
+| Small PRs (< 400 lines) | Reviewed in hours, not days. Less back-and-forth. |
+| Write tests as you code | Bugs caught in minutes, not weeks. No rework. |
+| Feature flags | Merge incomplete work. Unblocked immediately. |
+| Risk-based QE | Test what changed, not everything. QE unblocked. |
+| Trunk-based dev | No merge conflicts. No parallel RC chaos. |
+| OTA updates | Ship JS fixes in hours, not weeks. |
+
+**The math:**
+- Rush a 1000-line PR → 3 days review + bugs found in QE + rework = **2 weeks**
+- Ship five 200-line PRs → same-day reviews + bugs caught by tests = **3 days**
+
+> **Quality isn't a gate that slows you down. It's the infrastructure that lets you go fast without breaking things.**
+
+---
+
+---
+
 ## Table of Contents
 
 1. [PR Lifecycle](#1-pr-lifecycle)
