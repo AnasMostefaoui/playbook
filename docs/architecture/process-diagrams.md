@@ -1,0 +1,682 @@
+# Mobile Team Process Diagrams
+
+Visual guides for key processes in the Mobile Team Operating Playbook.
+
+> **Tip:** These diagrams render in GitHub, VS Code (with Mermaid extension), and most markdown viewers.
+
+---
+
+## Table of Contents
+
+1. [PR Lifecycle](#1-pr-lifecycle)
+2. [Release Train Timeline](#2-release-train-timeline)
+3. [Hotfix Decision Tree](#3-hotfix-decision-tree)
+4. [OTA Staged Rollout](#4-ota-staged-rollout)
+5. [Risk Assessment Flow](#5-risk-assessment-flow)
+6. [Test Pyramid](#6-test-pyramid)
+7. [Feature Flag Lifecycle](#7-feature-flag-lifecycle)
+8. [Branch Strategy](#8-branch-strategy)
+9. [Module Dependencies](#9-module-dependencies)
+10. [QE Workflow](#10-qe-workflow)
+11. [Standup Flow](#11-standup-flow)
+
+---
+
+## 1. PR Lifecycle
+
+The journey from code change to merged PR.
+
+```mermaid
+flowchart LR
+    subgraph Developer
+        A[Create Branch] --> B[Write Code]
+        B --> C[Write Tests]
+        C --> D[Commit]
+        D --> E[Push]
+    end
+
+    subgraph CI Pipeline
+        E --> F{CI Checks}
+        F -->|Lint| G[ESLint]
+        F -->|Types| H[TypeScript]
+        F -->|Tests| I[Jest]
+        F -->|Build| J[Metro]
+    end
+
+    subgraph Review
+        G & H & I & J --> K{All Pass?}
+        K -->|No| B
+        K -->|Yes| L[Request Review]
+        L --> M{Review}
+        M -->|Changes| B
+        M -->|Approved| N[Merge to Main]
+    end
+
+    subgraph Post-Merge
+        N --> O[Delete Branch]
+        O --> P{JS Only?}
+        P -->|Yes| Q[OTA Deploy]
+        P -->|No| R[Next Release]
+    end
+```
+
+**Key Points:**
+- CI must pass before review
+- Branch deleted after merge
+- JS-only changes deploy via OTA automatically
+
+---
+
+## 2. Release Train Timeline
+
+Biweekly release cadence.
+
+```mermaid
+gantt
+    title Release Train Schedule
+    dateFormat  YYYY-MM-DD
+    section Week 1
+        Feature Development    :a1, 2026-02-10, 5d
+        Code Freeze Announced  :milestone, m1, 2026-02-13, 0d
+    section Week 2
+        Release Branch Cut     :milestone, m2, 2026-02-17, 0d
+        QE Smoke Testing       :a2, 2026-02-17, 2d
+        Store Submission       :milestone, m3, 2026-02-19, 0d
+        Staged Rollout         :a3, 2026-02-19, 3d
+        Branch Deleted         :milestone, m4, 2026-02-21, 0d
+```
+
+```mermaid
+flowchart LR
+    subgraph "Week 1"
+        A[Development] --> B[T-3: Freeze Announced]
+    end
+
+    subgraph "Week 2"
+        B --> C[Monday: Cut Branch]
+        C --> D[Tue-Wed: QE Testing]
+        D --> E[Wednesday: Submit]
+        E --> F[Thu-Fri: Rollout]
+        F --> G[Delete Branch]
+    end
+
+    G --> H[Next Cycle]
+```
+
+**Key Points:**
+- Code freeze announced Thursday (T-3)
+- Branch cut Monday morning
+- Submit to stores by Wednesday
+- Branch lives max 2-3 days
+
+---
+
+## 3. Hotfix Decision Tree
+
+How to route production bugs.
+
+```mermaid
+flowchart TD
+    A[🐛 Bug Detected in Production] --> B{Severity?}
+
+    B -->|S0: Critical| C[Immediate Action]
+    B -->|S1: Major| C
+    B -->|S2: Minor| D[Next Release]
+    B -->|S3: Low| D
+
+    C --> E{Change Type?}
+
+    E -->|JS Only| F[OTA Fast Path]
+    E -->|Native Code| G[Native Fast Path]
+    E -->|Unsure| H{Check Files}
+
+    H -->|*.ts *.tsx *.js| F
+    H -->|*.m *.swift *.java *.kt| G
+    H -->|package.json| G
+    H -->|Podfile| G
+
+    subgraph "OTA Fast Path (2-4 hours)"
+        F --> F1[Create hotfix branch]
+        F1 --> F2[Fix + 1 reviewer]
+        F2 --> F3[Merge to main]
+        F3 --> F4[OTA deploy 5%]
+        F4 --> F5{Metrics OK?}
+        F5 -->|Yes| F6[Promote to 100%]
+        F5 -->|No| F7[Rollback]
+    end
+
+    subgraph "Native Fast Path (24-48 hours)"
+        G --> G1[Create hotfix branch]
+        G1 --> G2[Fix + 1 reviewer]
+        G2 --> G3[Cherry-pick to release]
+        G3 --> G4[fastlane ship]
+        G4 --> G5[Expedited Review]
+        G5 --> G6[Staged Rollout]
+    end
+```
+
+**Key Points:**
+- S0/S1 severity triggers hotfix path
+- JS-only = OTA (hours), Native = Store (days)
+- 1 reviewer sufficient for hotfixes
+- Always monitor metrics after deploy
+
+---
+
+## 4. OTA Staged Rollout
+
+Progressive deployment with monitoring gates.
+
+```mermaid
+flowchart TD
+    A[Merge to Main] --> B[Auto-Deploy to 5%]
+
+    B --> C{Monitor 1 hour}
+    C -->|Crash-free ≥ 99.9%| D[Manual: Promote to 25%]
+    C -->|Crash-free < 99.9%| X[🚨 Auto-Rollback]
+
+    D --> E{Monitor 2 hours}
+    E -->|Crash-free ≥ 99.95%| F[Manual: Promote to 50%]
+    E -->|Crash-free < 99.95%| X
+
+    F --> G{Monitor 4 hours}
+    G -->|Crash-free ≥ 99.95%| H[Manual: Promote to 100%]
+    G -->|Crash-free < 99.95%| X
+
+    H --> I[✅ Rollout Complete]
+    X --> Y[Investigate & Fix]
+
+    style X fill:#ff6b6b
+    style I fill:#51cf66
+```
+
+```mermaid
+flowchart LR
+    subgraph "Canary"
+        A[5%]
+    end
+    subgraph "Early Adopters"
+        B[25%]
+    end
+    subgraph "Majority"
+        C[50%]
+    end
+    subgraph "Full"
+        D[100%]
+    end
+
+    A -->|1 hr + metrics OK| B
+    B -->|2 hrs + metrics OK| C
+    C -->|4 hrs + metrics OK| D
+```
+
+**Hotfix Compressed Rollout:**
+
+```mermaid
+flowchart LR
+    A[5% Canary] -->|1 hour| B{Metrics OK?}
+    B -->|Yes| C[100%]
+    B -->|No| D[Rollback]
+```
+
+**Key Points:**
+- 5% canary is automatic on merge
+- Promotion requires manual approval
+- Crash-free thresholds: 99.9% (canary), 99.95% (promotion)
+- Hotfixes use compressed rollout (1hr then 100%)
+
+---
+
+## 5. Risk Assessment Flow
+
+Determining test scope based on change blast radius.
+
+```mermaid
+flowchart TD
+    A[PR Submitted] --> B[Analyze Changes]
+
+    B --> C{Files Changed?}
+    C -->|1-5 files| D1[Low Base]
+    C -->|6-20 files| D2[Medium Base]
+    C -->|20+ files| D3[High Base]
+
+    D1 & D2 & D3 --> E{Modules Touched?}
+    E -->|1 module| F1[Keep Level]
+    E -->|2-3 modules| F2[Bump to Medium+]
+    E -->|4+ modules| F3[Bump to High]
+
+    F1 & F2 & F3 --> G{Critical Area?}
+    G -->|Auth| H[Force High]
+    G -->|Payments| H
+    G -->|Core Components| H
+    G -->|Schema Changes| H
+    G -->|No| I[Keep Level]
+
+    H & I --> J{Final Risk Level}
+
+    J -->|Low| K[15 min: Smoke Suite]
+    J -->|Medium| L[1-2 hrs: + Affected Journeys]
+    J -->|High| M[5-8 hrs: Full E2E + Exploratory]
+
+    style H fill:#ff6b6b
+    style K fill:#51cf66
+    style L fill:#ffd43b
+    style M fill:#ff6b6b
+```
+
+**Risk Matrix Summary:**
+
+```mermaid
+quadrantChart
+    title Risk Assessment Matrix
+    x-axis Few Files --> Many Files
+    y-axis Few Modules --> Many Modules
+    quadrant-1 High Risk
+    quadrant-2 Medium Risk
+    quadrant-3 Low Risk
+    quadrant-4 Medium Risk
+
+    Small Change: [0.2, 0.2]
+    Focused Refactor: [0.7, 0.2]
+    Cross-Module: [0.3, 0.8]
+    Major Change: [0.8, 0.8]
+```
+
+**Key Points:**
+- Risk = files × modules × critical areas
+- Auth/payments/core = always High
+- QE time scales with risk level
+
+---
+
+## 6. Test Pyramid
+
+Test levels and ownership.
+
+```mermaid
+flowchart TB
+    subgraph "Test Pyramid"
+        direction TB
+        E2E[🔺 E2E Tests<br/>Slow, Expensive<br/>QE Owned]
+        INT[🔶 Integration Tests<br/>Medium Speed<br/>Developer Owned]
+        UNIT[🟩 Unit Tests<br/>Fast, Cheap<br/>Developer Owned]
+    end
+
+    E2E --- INT
+    INT --- UNIT
+```
+
+```mermaid
+flowchart LR
+    subgraph "Unit Tests"
+        U1[Functions]
+        U2[Components]
+        U3[Hooks]
+        U4[Utils]
+    end
+
+    subgraph "Integration Tests"
+        I1[API Contracts]
+        I2[Feature Flows]
+        I3[State Management]
+    end
+
+    subgraph "E2E Tests"
+        E1[P0: Critical Paths]
+        E2[P1: Core Flows]
+        E3[P2: Extended Coverage]
+    end
+
+    subgraph "Exploratory"
+        X1[Edge Cases]
+        X2[UX Review]
+        X3[Device Testing]
+    end
+```
+
+**Coverage Targets:**
+
+```mermaid
+pie title Coverage Distribution
+    "Unit Tests (80%)" : 80
+    "Integration (15%)" : 15
+    "E2E (5%)" : 5
+```
+
+**Key Points:**
+- Unit tests: 80% coverage minimum
+- Critical modules (auth, payments): 90% coverage
+- Developers own unit + integration
+- QE owns E2E + exploratory
+
+---
+
+## 7. Feature Flag Lifecycle
+
+From creation to cleanup.
+
+```mermaid
+stateDiagram-v2
+    [*] --> Created: Developer creates flag
+
+    Created --> Development: Flag OFF in prod
+    Development --> Testing: Feature complete
+    Testing --> Canary: QE approved
+    Canary --> Rollout: Metrics OK
+    Rollout --> FullRelease: 100% rollout
+    FullRelease --> Cleanup: Flag removed
+    Cleanup --> [*]
+
+    Canary --> Rollback: Metrics bad
+    Rollout --> Rollback: Issues found
+    Rollback --> Development: Fix issues
+
+    note right of Created
+        Max lifetime: 90 days
+        Default: 30 days
+    end note
+
+    note right of Cleanup
+        Remove flag code
+        Delete from config
+    end note
+```
+
+```mermaid
+flowchart LR
+    subgraph "Flag Types"
+        R[🚀 Release<br/>30-day default]
+        B[🐛 Bugfix<br/>14-day default]
+        O[⚙️ Ops<br/>No expiration]
+        E[🧪 Experiment<br/>90-day max]
+    end
+```
+
+**Key Points:**
+- Every flag has an owner and expiration
+- Release flags: 30 days default, 90 max
+- Ops flags: Can be permanent
+- Cleanup is mandatory (not optional)
+
+---
+
+## 8. Branch Strategy
+
+Trunk-based development with short-lived branches.
+
+```mermaid
+gitGraph
+    commit id: "main"
+    commit id: "feat-1"
+    branch feature/VIDEO-123-player
+    commit id: "wip"
+    commit id: "tests"
+    checkout main
+    merge feature/VIDEO-123-player id: "merge-1"
+    commit id: "feat-2"
+    branch release/9.5.0
+    commit id: "bump version"
+    checkout main
+    commit id: "feat-3"
+    branch feature/AUTH-456-refresh
+    commit id: "fix"
+    checkout main
+    merge feature/AUTH-456-refresh id: "merge-2"
+    checkout release/9.5.0
+    commit id: "cherry-pick" type: HIGHLIGHT
+    commit id: "submit"
+```
+
+```mermaid
+flowchart TB
+    subgraph "Main Branch (Always Releasable)"
+        M1[commit] --> M2[commit] --> M3[commit] --> M4[commit] --> M5[commit]
+    end
+
+    subgraph "Feature Branches (< 48 hours)"
+        M1 -.-> F1[feature/VIDEO-123]
+        F1 -.-> M2
+        M3 -.-> F2[feature/AUTH-456]
+        F2 -.-> M5
+    end
+
+    subgraph "Release Branch (2-3 days)"
+        M3 -.-> R1[release/9.5.0]
+        R1 --> R2[cherry-pick]
+        R2 --> R3[submit]
+        R3 -.-> |delete| X[🗑️]
+    end
+
+    style M1 fill:#51cf66
+    style M2 fill:#51cf66
+    style M3 fill:#51cf66
+    style M4 fill:#51cf66
+    style M5 fill:#51cf66
+```
+
+**Branch Naming:**
+
+```mermaid
+flowchart LR
+    subgraph "Branch Types"
+        A[feature/TICKET-description]
+        B[bugfix/TICKET-description]
+        C[hotfix/TICKET-description]
+        D[release/X.Y.Z]
+    end
+```
+
+**Key Points:**
+- Main is always releasable
+- Feature branches: same-day or next-day merge
+- Release branches: cut Monday, delete by Friday
+- No long-lived branches
+
+---
+
+## 9. Module Dependencies
+
+Feature-based architecture with clear boundaries.
+
+```mermaid
+flowchart TD
+    subgraph "Features (Independent)"
+        F1[📺 Video]
+        F2[🔐 Auth]
+        F3[💳 Payments]
+        F4[📰 News]
+        F5[⚙️ Settings]
+    end
+
+    subgraph "Shared (Cross-Feature)"
+        S1[🧩 UI Components]
+        S2[🔧 Utilities]
+        S3[📡 API Client]
+    end
+
+    subgraph "Core (Foundation)"
+        C1[🚩 Feature Flags]
+        C2[📊 Analytics]
+        C3[🔄 State Management]
+        C4[🧭 Navigation]
+    end
+
+    F1 & F2 & F3 & F4 & F5 --> S1 & S2 & S3
+    S1 & S2 & S3 --> C1 & C2 & C3 & C4
+
+    F1 -.-x F2
+    F2 -.-x F3
+
+    style F1 fill:#74c0fc
+    style F2 fill:#74c0fc
+    style F3 fill:#74c0fc
+    style F4 fill:#74c0fc
+    style F5 fill:#74c0fc
+```
+
+**Dependency Rules:**
+
+```mermaid
+flowchart LR
+    A[Features] -->|✅ Can import| B[Shared]
+    B -->|✅ Can import| C[Core]
+    C -->|❌ Cannot import| B
+    B -->|❌ Cannot import| A
+    A -->|❌ Cannot import| A2[Other Features]
+
+    style A fill:#74c0fc
+    style B fill:#ffd43b
+    style C fill:#51cf66
+```
+
+**Key Points:**
+- Features never import from other features
+- Shared services live in core
+- Dependencies flow down only
+- Enforced by dependency-cruiser
+
+---
+
+## 10. QE Workflow
+
+Continuous testing integrated with development.
+
+```mermaid
+flowchart TD
+    A[PR Merged to Main] --> B[CI Runs Smoke Tests]
+
+    B --> C{Smoke Pass?}
+    C -->|No| D[🚨 Alert Team]
+    C -->|Yes| E[QE Notified]
+
+    D --> F[Author Fixes]
+    F --> A
+
+    E --> G[Check PR Risk Assessment]
+
+    G --> H{Risk Level?}
+    H -->|Low| I[Smoke Suite Only ✓]
+    H -->|Medium| J[+ Affected Journeys]
+    H -->|High| K[+ Full E2E + Exploratory]
+
+    I & J & K --> L{Issues Found?}
+    L -->|Yes| M[File Bug]
+    L -->|No| N[✅ Verified]
+
+    M --> O{Severity?}
+    O -->|S0/S1| P[Block Release]
+    O -->|S2/S3| Q[Track for Release]
+
+    N --> R[Update QE Dashboard]
+```
+
+**Release Week QE:**
+
+```mermaid
+flowchart LR
+    subgraph "Release Week (< 8 hours total)"
+        A[Monday: Smoke Suite] --> B[Tue: P0 Journeys]
+        B --> C[Wed: Sign-off Decision]
+        C --> D{Go/No-Go?}
+        D -->|Go| E[Submit]
+        D -->|No-Go| F[Block + Fix]
+    end
+```
+
+**Key Points:**
+- QE tests each merge, not batch RC
+- Risk level determines test scope
+- Release week is sign-off, not testing crunch
+- Target: < 8 hours QE time in release week
+
+---
+
+## 11. Standup Flow
+
+10-minute trunk-focused standup.
+
+```mermaid
+flowchart TD
+    subgraph "1. Trunk Health (2 min)"
+        A[Check CI Status] --> B{Green?}
+        B -->|No| C[Someone claims fix]
+        B -->|Yes| D[Check Blocked PRs]
+        D --> E[Check PRs > 2 days]
+    end
+
+    subgraph "2. Release Captain (2 min, if active)"
+        F[Current Stage] --> G[Blockers?]
+        G --> H[Metrics Status]
+    end
+
+    subgraph "3. Walk the Board (5 min)"
+        I[Done ✓] --> J[In Review]
+        J --> K[In Progress]
+        K --> L[Ready]
+    end
+
+    subgraph "4. Risks (1 min)"
+        M[External Blockers?]
+        N[Decisions Needed?]
+    end
+
+    A --> F
+    E --> F
+    H --> I
+    L --> M & N
+```
+
+**Walk the Board Pattern:**
+
+```mermaid
+flowchart LR
+    subgraph "Board (Right to Left)"
+        D[✅ Done] --> R[👀 Review] --> P[🔨 Progress] --> T[📋 Ready]
+    end
+
+    D -.- D1[Quick acknowledgment]
+    R -.- R1[Blocked? Aging?]
+    P -.- P1[Help needed?]
+    T -.- T1[Picking up today?]
+```
+
+**Key Points:**
+- 10 minutes max
+- Focus on work, not people
+- Right-to-left (closest to done first)
+- Only discuss blockers
+
+---
+
+## Quick Reference: All Diagrams
+
+| # | Diagram | Shows |
+|---|---------|-------|
+| 1 | PR Lifecycle | Code → CI → Review → Merge → Deploy |
+| 2 | Release Train | Biweekly schedule with milestones |
+| 3 | Hotfix Decision | JS vs Native routing |
+| 4 | OTA Rollout | 5% → 25% → 50% → 100% with gates |
+| 5 | Risk Assessment | Files × Modules × Critical = Risk |
+| 6 | Test Pyramid | Unit → Integration → E2E ownership |
+| 7 | Flag Lifecycle | Created → Rollout → Cleanup |
+| 8 | Branch Strategy | Trunk-based with short-lived branches |
+| 9 | Module Dependencies | Features → Shared → Core |
+| 10 | QE Workflow | Continuous testing per merge |
+| 11 | Standup Flow | 10-min trunk-focused meeting |
+
+---
+
+## Rendering These Diagrams
+
+**GitHub:** Renders automatically in markdown preview
+
+**VS Code:** Install "Markdown Preview Mermaid Support" extension
+
+**Confluence:** Use Mermaid macro or paste rendered images
+
+**Presentations:** Use [Mermaid Live Editor](https://mermaid.live) to export as PNG/SVG
+
+---
+
+*Created: 2026-02-08*
+*Mobile Team Operating Playbook v1*
